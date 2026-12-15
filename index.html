@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low Poly 紙雕與立體模型工坊｜展開圖 PDF 與互動 3D 教材彙整</title>
+  <meta name="description" content="LEWISCHEN77 Low Poly 低多邊形紙雕模型資料彙整工坊：收錄垂腳趴架貓咪、站立狐獴哨兵 1:1 A4 展開圖 PDF 與狼頭面具互動 3D 紙雕工坊，提供零件總覽勾選、逐頁預覽與無痕內摺製作指南。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --bg-deep: #e9e0d1;
+      --surface: #fffdfa;
+      --surface-soft: #faf6ee;
+      --ink: #1c242b;
+      --ink-2: #44515b;
+      --muted: #6c7782;
+      --border: #ddd3c3;
+      --border-strong: #c4b6a0;
+      --accent: #1d5441;
+      --accent-hover: #143d2f;
+      --accent-soft: #e6f0ec;
+      --craft: #8b5a34;
+      --craft-soft: #f6ede4;
+      --mountain: #1d5441;
+      --valley: #c2410c;
+      --radius-xl: 20px;
+      --radius-lg: 15px;
+      --radius-md: 11px;
+      --radius-sm: 7px;
+      --shadow-sm: 0 2px 6px rgba(28, 36, 43, 0.05);
+      --shadow-md: 0 14px 34px rgba(28, 36, 43, 0.08), 0 3px 8px rgba(28, 36, 43, 0.04);
+      --shadow-lg: 0 26px 64px rgba(20, 28, 34, 0.24);
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Noto Serif TC", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 88% -8%, rgba(29, 84, 65, 0.07), transparent 62%),
+        radial-gradient(ellipse 65% 45% at 8% 12%, rgba(139, 90, 52, 0.06), transparent 58%);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 250, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fffdfa;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Container */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    /* Editorial Hero Banner */
+    .hero {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 38px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin: 0 0 22px;
+      color: var(--ink-2);
+      font-size: 0.98rem;
+      max-width: 62ch;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 15px;
+      min-width: 118px;
+    }
+
+    .stat-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(145deg, #1b2830 0%, #243b38 58%, #1d5441 100%);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      color: #fffdfa;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .hero-visual-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: rgba(255, 253, 250, 0.78);
+      font-family: var(--font-mono);
+    }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fffdfa;
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 310px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 84, 65, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+
+    /* Catalog Cards Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 46px;
+    }
+
+    .model-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .model-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-stage {
+      position: relative;
+      height: 248px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    .card-stage.is-dark {
+      background: linear-gradient(145deg, #1d2831 0%, #273c41 55%, #1d5441 100%);
+      padding: 0;
+    }
+
+    .card-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .model-card:hover .card-stage img {
+      transform: scale(1.03);
+    }
+
+    .card-stage-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .type-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(28, 36, 43, 0.86);
+      color: #fffdfa;
+      backdrop-filter: blur(6px);
+    }
+
+    .type-pill.is-studio {
+      background: rgba(29, 84, 65, 0.92);
+    }
+
+    .progress-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(29, 84, 65, 0.22);
+    }
+
+    .view-switcher {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(255, 253, 250, 0.92);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      z-index: 3;
+    }
+
+    .view-chip {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .view-chip.is-active {
+      background: var(--ink);
+      color: #fffdfa;
+    }
+
+    .card-body {
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      margin: 0 0 3px;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .card-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 11px;
+    }
+
+    .card-desc {
+      margin: 0 0 15px;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      line-height: 1.62;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .spec-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+    }
+
+    .spec-label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .spec-val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.15s ease;
+      flex: 1;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fffdfa;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-deep);
+      border-color: var(--border-strong);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Universal Papercraft Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-step {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--craft);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .guide-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      color: var(--ink);
+    }
+
+    .guide-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .legend-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+    }
+
+    .legend-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .legend-line {
+      width: 34px;
+      height: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Inspector Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 28, 34, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: min(1040px, 100%);
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+
+    .modal-head p {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .modal-close {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-deep);
+      color: var(--ink);
+    }
+
+    .modal-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fffdfa;
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .callout-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(29, 84, 65, 0.22);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 0.86rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .callout-box.is-warm {
+      background: var(--craft-soft);
+      border-color: rgba(139, 90, 52, 0.24);
+    }
+
+    .callout-box strong {
+      color: var(--ink);
+    }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: var(--bg-deep);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .part-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .part-row:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .part-row.is-done {
+      background: var(--accent-soft);
+      border-color: rgba(29, 84, 65, 0.3);
+    }
+
+    .part-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .part-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(28, 36, 43, 0.2);
+      flex-shrink: 0;
+    }
+
+    .part-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .part-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .part-row.is-done .part-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .part-pieces {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Sheet Preview Gallery inside Modal */
+    .sheet-viewer {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .sheet-item-btn {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .sheet-item-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .sheet-item-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .sheet-item-btn strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink);
+      font-family: var(--font-mono);
+    }
+
+    .sheet-item-btn span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .sheet-canvas {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .sheet-canvas-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      flex-wrap: wrap;
+    }
+
+    .sheet-canvas img {
+      max-width: 100%;
+      max-height: 56vh;
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      background: #ffffff;
+    }
+
+    .pdf-frame-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 62vh;
+      border: none;
+      display: block;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1040px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 28px 26px;
+      }
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell { padding: 20px 16px 56px; }
+      .topbar-inner { padding: 10px 16px; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .parts-grid { grid-template-columns: 1fr; }
+      .sheet-viewer { grid-template-columns: 1fr; }
+      .sheet-list {
+        flex-direction: row;
+        overflow-x: auto;
+        max-height: none;
+        padding-bottom: 6px;
+      }
+      .sheet-item-btn {
+        min-width: 150px;
+        flex-shrink: 0;
+      }
+      .modal-head, .modal-tabs, .modal-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="https://lewischen77.github.io/" class="nav-btn" id="btn-back-portal">← 教材總入口</a>
+        <div class="brand-mark">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+              <polygon points="12,2 21,8 18,20 6,20 3,8" />
+              <polyline points="12,2 12,12 21,8" />
+              <polyline points="3,8 12,12 18,20" />
+              <line x1="12" y1="12" x2="6" y2="20" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>Low Poly 紙雕資料工坊</strong>
+            <span>LEWISCHEN77 · 1:1 展開圖 PDF 與互動 3D 結構教材</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="#craft-guide" class="nav-btn">製作與列印指南</a>
+        <a href="https://github.com/LEWISCHEN77/lowpoly" target="_blank" rel="noopener" class="nav-btn" id="btn-github-repo">GitHub 資料倉 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Hero Overview -->
+    <section class="hero" aria-label="工坊總覽">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">LOW POLY PAPERCRAFT ARCHIVE</div>
+        <h1>Low Poly 低多邊形紙雕模型彙整</h1>
+        <p class="hero-desc">
+          集中收錄生活科技與紙雕手作專題的低多邊形（Low Poly）立體模型資源，包含可直接以 A4 100% 實際大小列印的無痕內摺展開圖 PDF，以及可即時互動拆解、縮放與匯出 SVG 的 3D 紙雕工坊。
+        </p>
+        <div class="hero-stats" id="hero-stats" aria-live="polite"></div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="facetBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#19262e" />
+              <stop offset="100%" stop-color="#1b4336" />
+            </linearGradient>
+          </defs>
+          <rect width="360" height="190" rx="10" fill="url(#facetBg)" />
+          <!-- Geometric Facet Trio: Cat / Meerkat / Wolf abstraction -->
+          <g stroke="rgba(255,253,250,0.58)" stroke-width="1.15" stroke-linejoin="round">
+            <!-- Left: Mint Cat Silhouette Facets -->
+            <polygon points="48,66 64,42 74,70" fill="#63a892" />
+            <polygon points="74,70 92,46 98,74" fill="#4b8f7a" />
+            <polygon points="48,66 74,70 64,98 42,88" fill="#82bda9" />
+            <polygon points="74,70 98,74 90,104 64,98" fill="#5da08a" />
+            <polygon points="64,98 90,104 82,146 66,148" fill="#77b39f" />
+            <polygon points="90,104 128,108 118,140 94,132" fill="#4a8c77" />
+            <!-- Center: Wolf Mask Facets -->
+            <polygon points="180,30 156,52 180,68" fill="#788896" />
+            <polygon points="180,30 204,52 180,68" fill="#647482" />
+            <polygon points="156,52 138,24 146,66" fill="#4f5d6b" />
+            <polygon points="204,52 222,24 214,66" fill="#3f4c59" />
+            <polygon points="180,68 156,52 146,66 154,96" fill="#546370" />
+            <polygon points="180,68 204,52 214,66 206,96" fill="#44525e" />
+            <polygon points="154,96 138,116 164,134 180,106" fill="#cbd4dc" />
+            <polygon points="206,96 222,116 196,134 180,106" fill="#b3bec7" />
+            <polygon points="180,68 154,96 180,106" fill="#8d9aa6" />
+            <polygon points="180,68 206,96 180,106" fill="#7a8793" />
+            <polygon points="180,106 164,134 180,148 196,134" fill="#e1e6ea" />
+            <polygon points="168,84 152,78 150,90 164,94" fill="#18222a" stroke="#f6e3b4" />
+            <polygon points="192,84 208,78 210,90 196,94" fill="#18222a" stroke="#f6e3b4" />
+            <!-- Right: Desert Meerkat Facets -->
+            <polygon points="282,50 302,44 312,62 292,72" fill="#cfa980" />
+            <polygon points="292,72 312,62 324,74 306,82" fill="#b78e64" />
+            <polygon points="274,78 292,72 306,82 298,116 270,114" fill="#c39e76" />
+            <polygon points="270,114 298,116 304,152 268,152" fill="#9f7750" />
+            <polygon points="268,152 246,144 252,158 268,158" fill="#7c5938" />
+          </g>
+          <text x="18" y="175" fill="rgba(255,253,250,0.74)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">CAT · WOLF MASK · MEERKAT · A4 1:1</text>
+        </svg>
+        <div class="hero-visual-caption">
+          <span>無痕內摺・自動編號</span>
+          <span>A4 210×297 mm</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search -->
+    <section aria-label="模型篩選與搜尋">
+      <div class="toolbar">
+        <div class="filter-group" id="filter-group" role="tablist" aria-label="依類型篩選">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">全部作品</button>
+          <button type="button" class="filter-btn" data-filter="pdf" role="tab" aria-selected="false">A4 展開圖 PDF</button>
+          <button type="button" class="filter-btn" data-filter="studio" role="tab" aria-selected="false">互動 3D 工坊</button>
+          <button type="button" class="filter-btn" data-filter="animal" role="tab" aria-selected="false">動物立體擺飾</button>
+          <button type="button" class="filter-btn" data-filter="wearable" role="tab" aria-selected="false">穿戴面具</button>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="search-input" class="search-input" placeholder="搜尋模型名稱、關鍵字（如：貓、狐獴、狼）…" autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Models Grid -->
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <!-- Universal Craft Guide -->
+    <section id="craft-guide" aria-label="紙雕製作共用指南">
+      <div class="section-head">
+        <div>
+          <h2>無痕內摺紙雕製作與列印指南</h2>
+          <p>本區所有展開圖皆採用自動鏡像與編號配對設計，課堂實作前請先確認以下四項重點。</p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <div class="guide-step">01 · PAPER &amp; TOOLS</div>
+          <h3>建議紙材與必備工具</h3>
+          <p>
+            建議選用 <strong>200–250 gsm</strong> 丹迪紙、星幻紙、牛皮卡紙或象牙卡紙（太薄易軟塌）。必備工具包含美工刀／剪刀、鐵尺、壓線筆（沒水的原子筆）與白膠。
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-step">02 · FOLD LEGEND</div>
+          <h3>線條圖例與無痕內摺</h3>
+          <p>請印於色卡紙背面，摺疊時將「列印數字面朝內」藏進模型內部，完成後外表完全不露黑線。</p>
+          <ul class="legend-list">
+            <li>
+              <span class="legend-line">
+                <svg width="34" height="8" viewBox="0 0 34 8"><line x1="0" y1="4" x2="34" y2="4" stroke="#1c242b" stroke-width="1.8" /></svg>
+              </span>
+              <span><strong>實線</strong>：剪裁線（切勿剪斷虛線）</span>
+            </li>
+            <li>
+              <span class="legend-line">
+                <svg width="34" height="8" viewBox="0 0 34 8"><line x1="0" y1="4" x2="34" y2="4" stroke="#1d5441" stroke-width="1.8" stroke-dasharray="5 3" /></svg>
+              </span>
+              <span><strong>綠／棕虛線</strong>：凸摺（向列印面內摺）</span>
+            </li>
+            <li>
+              <span class="legend-line">
+                <svg width="34" height="8" viewBox="0 0 34 8"><line x1="0" y1="4" x2="34" y2="4" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="6 2 1.5 2" /></svg>
+              </span>
+              <span><strong>紅點劃線</strong>：凹摺（向無印面外摺）</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-step">03 · PRINT SCALE</div>
+          <h3>100% 實際大小列印</h3>
+          <p>
+            紙張請設為 <strong>A4（210 × 297 mm）</strong>，列印比例務必勾選<strong>「100% 實際大小」</strong>，切勿勾選符合紙張大小縮放。印出後可量測封面 <strong>50 mm</strong> 校正尺確認無誤差。
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-step">04 · WORKFLOW</div>
+          <h3>標準製作四步驟</h3>
+          <p>
+            <strong>① 先壓摺痕</strong>（鐵尺＋壓線筆沿虛線輕壓）→ <strong>② 剪下零件</strong> → <strong>③ 預摺立體角度</strong> → <strong>④ 依相同數字逐邊塗薄白膠黏合</strong>，並利用內部空間放置硬幣配重。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>LEWISCHEN77 Low Poly 紙雕資料彙整</strong> · 由
+        <a href="https://github.com/LEWISCHEN77/lowpoly" target="_blank" rel="noopener">LEWISCHEN77/lowpoly</a>
+        驅動（日後新增作品可直接擴充 <code>models-data.js</code>）
+      </div>
+      <div>
+        <a href="https://lewischen77.github.io/">返回教材入口網站</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Interactive PDF & Parts Inspector Modal -->
+  <div class="modal-backdrop" id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">模型詳情</h2>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="關閉視窗">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <div class="tab-bar" role="tablist" aria-label="詳情分頁">
+          <button type="button" class="tab-btn is-active" data-tab="parts" role="tab" aria-selected="true">零件頁碼與進度勾選</button>
+          <button type="button" class="tab-btn" data-tab="sheets" role="tab" aria-selected="false">逐頁展開圖預覽</button>
+          <button type="button" class="tab-btn" data-tab="pdf" role="tab" aria-selected="false">線上 PDF 檢視</button>
+        </div>
+        <div class="btn-row" style="flex: 0 0 auto;">
+          <a href="#" id="modal-open-pdf" target="_blank" rel="noopener" class="nav-btn">新分頁開啟 PDF ↗</a>
+          <a href="#" id="modal-download-pdf" download class="nav-btn" style="background: var(--accent); color: #fffdfa; border-color: var(--accent);">下載 1:1 PDF</a>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./models-data.js"></script>
+  <script>
+    (function () {
+      const models = Array.isArray(window.LOWPOLY_MODELS) ? window.LOWPOLY_MODELS : [];
+      const catalogGridEl = document.getElementById("catalog-grid");
+      const heroStatsEl = document.getElementById("hero-stats");
+      const filterGroupEl = document.getElementById("filter-group");
+      const searchInputEl = document.getElementById("search-input");
+
+      const modalEl = document.getElementById("inspector-modal");
+      const modalTitleEl = document.getElementById("modal-title");
+      const modalSubtitleEl = document.getElementById("modal-subtitle");
+      const modalBodyEl = document.getElementById("modal-body");
+      const modalCloseBtn = document.getElementById("modal-close-btn");
+      const modalOpenPdfEl = document.getElementById("modal-open-pdf");
+      const modalDownloadPdfEl = document.getElementById("modal-download-pdf");
+      const modalTabBtns = Array.from(modalEl.querySelectorAll(".tab-btn"));
+
+      const state = {
+        filter: "all",
+        query: "",
+        activeViews: {},
+        modalModelId: null,
+        modalTab: "parts",
+        activeSheetIndex: 0
+      };
+
+      function getProgressKey(modelId) {
+        return `lowpoly_parts_progress_v1_${modelId}`;
+      }
+
+      function loadCompletedParts(modelId) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(getProgressKey(modelId)) || "[]");
+          return new Set(Array.isArray(raw) ? raw : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      function saveCompletedParts(modelId, setObj) {
+        try {
+          localStorage.setItem(getProgressKey(modelId), JSON.stringify(Array.from(setObj)));
+        } catch (_) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderWolfArt() {
+        return `
+          <svg viewBox="0 0 480 260" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-label="Low Poly 狼頭面具幾何插圖">
+            <defs>
+              <linearGradient id="wolfCardBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1b262f" />
+                <stop offset="55%" stop-color="#293d45" />
+                <stop offset="100%" stop-color="#1d5441" />
+              </linearGradient>
+            </defs>
+            <rect width="480" height="260" fill="url(#wolfCardBg)" />
+            <g transform="translate(240, 140) scale(1.38)" stroke="rgba(255,253,248,0.68)" stroke-width="1.05" stroke-linejoin="round">
+              <polygon points="-24,-34 -50,-74 -44,-24" fill="#4f5b66" />
+              <polygon points="-24,-34 -46,-64 -34,-26" fill="#d8c5b8" />
+              <polygon points="24,-34 50,-74 44,-24" fill="#3f4a54" />
+              <polygon points="24,-34 46,-64 34,-26" fill="#c7b2a4" />
+              <polygon points="0,-46 -24,-34 0,-12" fill="#6b7885" />
+              <polygon points="0,-46 24,-34 0,-12" fill="#596570" />
+              <polygon points="0,-12 -24,-34 -44,-24 -36,-2" fill="#47535e" />
+              <polygon points="0,-12 24,-34 44,-24 36,-2" fill="#3a454f" />
+              <polygon points="-36,-2 -66,18 -46,42 -18,22" fill="#cbd3da" />
+              <polygon points="36,-2 66,18 46,42 18,22" fill="#b4bec7" />
+              <polygon points="0,-12 -18,22 0,34" fill="#8d99a4" />
+              <polygon points="0,-12 18,22 0,34" fill="#788490" />
+              <polygon points="0,34 -14,26 0,44 14,26" fill="#182026" />
+              <polygon points="-46,42 -18,22 -14,54 0,62 14,54 18,22 46,42 22,58 0,68 -22,58" fill="#dce2e6" opacity="0.93" />
+              <polygon points="-11,2 -32,-4 -36,8 -18,12" fill="#1b262c" stroke="rgba(254,243,199,0.88)" />
+              <polygon points="11,2 32,-4 36,8 18,12" fill="#1b262c" stroke="rgba(254,243,199,0.88)" />
+            </g>
+            <text x="18" y="242" fill="rgba(255,253,248,0.72)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.2">INTERACTIVE 3D · FULL &amp; HALF FACE · A4 SVG</text>
+          </svg>
+        `;
+      }
+
+      function renderHeroStats() {
+        const pdfCount = models.filter((m) => m.type === "pdf").length;
+        const studioCount = models.filter((m) => m.type === "studio").length;
+        const totalTemplates = models.reduce((sum, m) => sum + (m.templatePages || 0), 0);
+
+        heroStatsEl.innerHTML = `
+          <div class="stat-box">
+            <span class="stat-num">${models.length}</span>
+            <span class="stat-label">收錄紙雕作品</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">${pdfCount}</span>
+            <span class="stat-label">1:1 A4 展開圖 PDF</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">${studioCount}</span>
+            <span class="stat-label">互動 3D 紙雕工坊</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">${totalTemplates}+</span>
+            <span class="stat-label">A4 模板總頁數</span>
+          </div>
+        `;
+      }
+
+      function matchesFilter(model) {
+        if (state.filter === "pdf" && model.type !== "pdf") return false;
+        if (state.filter === "studio" && model.type !== "studio") return false;
+        if (state.filter === "animal" && model.category !== "animal") return false;
+        if (state.filter === "wearable" && model.category !== "wearable") return false;
+
+        if (state.query) {
+          const hay = [
+            model.title,
+            model.subtitle,
+            model.description,
+            model.categoryLabel,
+            (model.tags || []).join(" "),
+            model.keywords || ""
+          ]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(state.query.toLowerCase());
+        }
+        return true;
+      }
+
+      function renderCatalog() {
+        const filtered = models.filter(matchesFilter);
+        if (!filtered.length) {
+          catalogGridEl.innerHTML = `
+            <div class="empty-state">
+              <p>找不到符合「<strong>${escapeHtml(state.query)}</strong>」的 Low Poly 紙雕作品。</p>
+              <button type="button" class="btn btn-secondary" id="reset-filter-btn" style="flex:0 0 auto; margin-top:8px;">顯示全部作品</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById("reset-filter-btn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              state.filter = "all";
+              state.query = "";
+              searchInputEl.value = "";
+              syncFilterButtons();
+              renderCatalog();
+            });
+          }
+          return;
+        }
+
+        catalogGridEl.innerHTML = filtered
+          .map((m) => {
+            const isPdf = m.type === "pdf";
+            const viewIdx = state.activeViews[m.id] || 0;
+            const currentView = isPdf && m.views ? m.views[viewIdx] || m.views[0] : null;
+            const completedSet = isPdf ? loadCompletedParts(m.id) : null;
+            const progressHtml =
+              isPdf && m.parts && completedSet.size > 0
+                ? `<span class="progress-pill">已完成 ${completedSet.size}/${m.parts.length} 區</span>`
+                : "";
+
+            const stageHtml = isPdf
+              ? `
+                <div class="card-stage">
+                  <div class="card-stage-top">
+                    <span class="type-pill">${escapeHtml(m.badge)}</span>
+                    ${progressHtml}
+                  </div>
+                  <img src="${escapeHtml(currentView.src)}" alt="${escapeHtml(currentView.alt)}" loading="lazy" />
+                  <div class="view-switcher" role="group" aria-label="切換視角">
+                    ${m.views
+                      .map(
+                        (v, idx) => `
+                          <button type="button" class="view-chip ${idx === viewIdx ? "is-active" : ""}" data-model-view="${escapeHtml(m.id)}" data-view-idx="${idx}">
+                            ${escapeHtml(v.label)}
+                          </button>
+                        `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `
+              : `
+                <div class="card-stage is-dark">
+                  <div class="card-stage-top">
+                    <span class="type-pill is-studio">${escapeHtml(m.badge)}</span>
+                  </div>
+                  ${renderWolfArt()}
+                </div>
+              `;
+
+            const specsHtml = isPdf
+              ? `
+                <div class="specs-grid">
+                  <div class="spec-item">
+                    <span class="spec-label">成品尺寸</span>
+                    <span class="spec-val">${escapeHtml(m.dimensions)}</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">展開圖頁數</span>
+                    <span class="spec-val">${m.templatePages} 頁 A4（含封面 ${m.totalPages} 頁）</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">零件規模</span>
+                    <span class="spec-val">${escapeHtml(m.partGroupsLabel)}</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">幾何結構</span>
+                    <span class="spec-val">${m.triangles} 面 · ${m.edgePairs} 編號</span>
+                  </div>
+                </div>
+              `
+              : `
+                <div class="specs-grid">
+                  <div class="spec-item">
+                    <span class="spec-label">尺寸縮放</span>
+                    <span class="spec-val">${escapeHtml(m.dimensions)}</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">模板輸出</span>
+                    <span class="spec-val">${escapeHtml(m.partGroupsLabel)}</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">互動預覽</span>
+                    <span class="spec-val">3D 旋轉與爆炸拆解</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">匯出格式</span>
+                    <span class="spec-val">A4 1:1 列印 / SVG</span>
+                  </div>
+                </div>
+              `;
+
+            const actionsHtml = isPdf
+              ? `
+                <div class="card-actions">
+                  <button type="button" class="btn btn-primary" data-inspect-model="${escapeHtml(m.id)}" data-inspect-tab="parts">
+                    檢視零件頁碼與逐頁預覽
+                  </button>
+                  <div class="btn-row">
+                    <a href="${escapeHtml(m.pdfPath)}" target="_blank" rel="noopener" class="btn btn-secondary">線上開啟 PDF ↗</a>
+                    <a href="${escapeHtml(m.pdfPath)}" download="${escapeHtml(m.pdfFileName)}" class="btn btn-secondary">下載 PDF</a>
+                  </div>
+                </div>
+              `
+              : `
+                <div class="card-actions">
+                  <a href="${escapeHtml(m.studioPath)}" class="btn btn-primary">開啟互動 3D 狼頭面具工坊 →</a>
+                  <button type="button" class="btn btn-secondary" data-inspect-studio="${escapeHtml(m.id)}">查看功能亮點與紙材建議</button>
+                </div>
+              `;
+
+            return `
+              <article class="model-card" id="model-${escapeHtml(m.id)}">
+                ${stageHtml}
+                <div class="card-body">
+                  <div class="card-cat">${escapeHtml(m.categoryLabel)}</div>
+                  <h2 class="card-title">${escapeHtml(m.title)}</h2>
+                  <div class="card-sub">${escapeHtml(m.subtitle)}</div>
+                  <p class="card-desc">${escapeHtml(m.description)}</p>
+                  ${specsHtml}
+                  <div class="tag-row">
+                    ${(m.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+                  </div>
+                  ${actionsHtml}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function syncFilterButtons() {
+        filterGroupEl.querySelectorAll(".filter-btn").forEach((btn) => {
+          const active = btn.dataset.filter === state.filter;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      function openInspector(modelId, tab = "parts") {
+        const model = models.find((m) => m.id === modelId);
+        if (!model) return;
+        state.modalModelId = modelId;
+        state.modalTab = tab;
+        state.activeSheetIndex = 0;
+
+        modalTitleEl.textContent = model.title;
+        modalSubtitleEl.textContent = `${model.subtitle} ｜ ${model.dimensions}`;
+
+        const isPdf = model.type === "pdf";
+        modalOpenPdfEl.style.display = isPdf ? "" : "none";
+        modalDownloadPdfEl.style.display = isPdf ? "" : "none";
+        modalTabBtns.forEach((btn) => {
+          if (!isPdf) {
+            btn.style.display = btn.dataset.tab === "parts" ? "" : "none";
+            if (btn.dataset.tab === "parts") btn.textContent = "功能與製作說明";
+          } else {
+            btn.style.display = "";
+            if (btn.dataset.tab === "parts") btn.textContent = "零件頁碼與進度勾選";
+          }
+        });
+
+        if (isPdf) {
+          modalOpenPdfEl.href = model.pdfPath;
+          modalDownloadPdfEl.href = model.pdfPath;
+          modalDownloadPdfEl.setAttribute("download", model.pdfFileName);
+        }
+
+        syncModalTabs();
+        renderModalContent();
+        modalEl.classList.add("is-open");
+        modalEl.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeInspector() {
+        modalEl.classList.remove("is-open");
+        modalEl.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        state.modalModelId = null;
+      }
+
+      function syncModalTabs() {
+        modalTabBtns.forEach((btn) => {
+          const active = btn.dataset.tab === state.modalTab;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      function renderModalContent() {
+        const model = models.find((m) => m.id === state.modalModelId);
+        if (!model) return;
+
+        if (model.type === "studio") {
+          modalBodyEl.innerHTML = `
+            <div class="callout-box">
+              <strong>建議紙材：</strong>${escapeHtml(model.paperSpec)}
+            </div>
+            <div class="callout-box is-warm">
+              <strong>實作小技巧：</strong>${escapeHtml(model.proTip)}
+            </div>
+            <h3 style="margin: 18px 0 10px; font-family: var(--font-serif); font-size: 1.05rem;">工坊核心功能</h3>
+            <div class="parts-grid">
+              ${(model.features || [])
+                .map(
+                  (feat, i) => `
+                    <div class="part-row" style="cursor: default;">
+                      <span class="mono" style="font-weight:700; color:var(--accent);">0${i + 1}</span>
+                      <div class="part-title">${escapeHtml(feat)}</div>
+                    </div>
+                  `
+                )
+                .join("")}
+            </div>
+            <div style="margin-top: 20px;">
+              <a href="${escapeHtml(model.studioPath)}" class="btn btn-primary" style="width:100%;">前往互動 3D 狼頭面具工坊 →</a>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.modalTab === "parts") {
+          const doneSet = loadCompletedParts(model.id);
+          const total = model.parts.length;
+          const pct = total ? Math.round((doneSet.size / total) * 100) : 0;
+
+          modalBodyEl.innerHTML = `
+            <div class="callout-box">
+              <strong>推薦組裝順序：</strong>${escapeHtml(model.assemblyOrder)}
+            </div>
+            <div class="callout-box is-warm">
+              <strong>組裝祕訣：</strong>${escapeHtml(model.proTip)}<br />
+              <span style="color: var(--ink-2); font-size: 0.82rem;">${escapeHtml(model.foldLineNote)}</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <span class="mono" style="font-size:0.84rem; font-weight:600;">組裝進度：${doneSet.size} / ${total} 區（${pct}%）</span>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+              <button type="button" class="nav-btn" id="clear-progress-btn" style="padding:5px 10px; font-size:0.78rem;">重設勾選</button>
+            </div>
+            <div class="parts-grid">
+              ${model.parts
+                .map((p) => {
+                  const checked = doneSet.has(p.code);
+                  return `
+                    <label class="part-row ${checked ? "is-done" : ""}">
+                      <input type="checkbox" data-part-code="${escapeHtml(p.code)}" ${checked ? "checked" : ""} />
+                      <span class="part-swatch" style="background:${escapeHtml(p.color)};"></span>
+                      <div class="part-info">
+                        <div class="part-title">[${escapeHtml(p.code)}] ${escapeHtml(p.name)} <span style="font-weight:400; color:var(--muted); font-size:0.78rem;">${escapeHtml(p.en)}</span></div>
+                        <div class="part-pieces">所在頁碼：${escapeHtml(p.pieces)}</div>
+                      </div>
+                    </label>
+                  `;
+                })
+                .join("")}
+            </div>
+          `;
+
+          modalBodyEl.querySelectorAll('input[data-part-code]').forEach((cb) => {
+            cb.addEventListener("change", () => {
+              const setObj = loadCompletedParts(model.id);
+              if (cb.checked) setObj.add(cb.dataset.partCode);
+              else setObj.delete(cb.dataset.partCode);
+              saveCompletedParts(model.id, setObj);
+              renderModalContent();
+              renderCatalog();
+            });
+          });
+
+          const clearBtn = document.getElementById("clear-progress-btn");
+          if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+              saveCompletedParts(model.id, new Set());
+              renderModalContent();
+              renderCatalog();
+            });
+          }
+          return;
+        }
+
+        if (state.modalTab === "sheets") {
+          const sheets = model.sheets || [];
+          const activeSheet = sheets[state.activeSheetIndex] || sheets[0];
+          modalBodyEl.innerHTML = `
+            <div class="sheet-viewer">
+              <div class="sheet-list" role="tablist" aria-label="頁碼列表">
+                ${sheets
+                  .map(
+                    (s, idx) => `
+                      <button type="button" class="sheet-item-btn ${idx === state.activeSheetIndex ? "is-active" : ""}" data-sheet-idx="${idx}">
+                        <strong>Page ${s.page} · ${escapeHtml(s.title)}</strong>
+                        <span>${escapeHtml(s.parts)}</span>
+                      </button>
+                    `
+                  )
+                  .join("")}
+              </div>
+              <div class="sheet-canvas">
+                <div class="sheet-canvas-bar">
+                  <strong>Page ${activeSheet.page} / ${model.totalPages} — ${escapeHtml(activeSheet.title)}</strong>
+                  <span>${escapeHtml(activeSheet.parts)}</span>
+                </div>
+                <img src="${escapeHtml(activeSheet.src)}" alt="${escapeHtml(model.title)} Page ${activeSheet.page}" />
+              </div>
+            </div>
+          `;
+
+          modalBodyEl.querySelectorAll("[data-sheet-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              state.activeSheetIndex = Number(btn.dataset.sheetIdx) || 0;
+              renderModalContent();
+            });
+          });
+          return;
+        }
+
+        if (state.modalTab === "pdf") {
+          modalBodyEl.innerHTML = `
+            <div class="pdf-frame-wrap">
+              <iframe class="pdf-frame" src="${escapeHtml(model.pdfPath)}#view=FitH" title="${escapeHtml(model.title)} PDF 預覽"></iframe>
+            </div>
+            <p style="margin: 10px 0 0; font-size: 0.8rem; color: var(--muted);">
+              若手機瀏覽器無法直接內嵌顯示 PDF，請點擊上方「新分頁開啟 PDF」或「下載 1:1 PDF」進行列印（務必選取 100% 實際大小）。
+            </p>
+          `;
+        }
+      }
+
+      // Event delegation
+      filterGroupEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        state.filter = btn.dataset.filter || "all";
+        syncFilterButtons();
+        renderCatalog();
+      });
+
+      searchInputEl.addEventListener("input", () => {
+        state.query = searchInputEl.value.trim();
+        renderCatalog();
+      });
+
+      catalogGridEl.addEventListener("click", (e) => {
+        const viewBtn = e.target.closest("[data-model-view]");
+        if (viewBtn) {
+          state.activeViews[viewBtn.dataset.modelView] = Number(viewBtn.dataset.viewIdx) || 0;
+          renderCatalog();
+          return;
+        }
+        const inspectBtn = e.target.closest("[data-inspect-model]");
+        if (inspectBtn) {
+          openInspector(inspectBtn.dataset.inspectModel, inspectBtn.dataset.inspectTab || "parts");
+          return;
+        }
+        const studioBtn = e.target.closest("[data-inspect-studio]");
+        if (studioBtn) {
+          openInspector(studioBtn.dataset.inspectStudio, "parts");
+        }
+      });
+
+      modalTabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.modalTab = btn.dataset.tab;
+          syncModalTabs();
+          renderModalContent();
+        });
+      });
+
+      modalCloseBtn.addEventListener("click", closeInspector);
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) closeInspector();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalEl.classList.contains("is-open")) {
+          closeInspector();
+        }
+      });
+
+      renderHeroStats();
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>

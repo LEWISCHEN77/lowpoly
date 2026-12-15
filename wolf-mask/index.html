@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low Poly 狼頭面具紙雕工坊｜全臉／半臉 3D 預覽與 A4 1:1 展開圖列印</title>
+  <meta name="description" content="生活科技與紙雕手作工具：Low Poly 幾何狼頭面具（全臉與半臉雙款式），支援互動 3D 旋轉與爆炸拆解、頭圍 85%–115% 縮放、山線谷線與黏貼邊自動編號、正反雙面模式 A4 1:1 實寸列印與 SVG 匯出。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --bg-deep: #eae2d5;
+      --surface: #fffdfa;
+      --surface-soft: #faf6ee;
+      --ink: #1c242b;
+      --ink-2: #46525c;
+      --muted: #6c7782;
+      --border: #ddd4c5;
+      --border-strong: #c5b8a3;
+      --accent: #1d5441;
+      --accent-hover: #143d2f;
+      --accent-soft: #e6f0ec;
+      --mountain: #1d4ed8;
+      --mountain-soft: #eff6ff;
+      --valley: #c2410c;
+      --valley-soft: #fff7ed;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --rose: #dc2626;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 7px;
+      --shadow-sm: 0 1px 3px rgba(28, 36, 43, 0.06);
+      --shadow-md: 0 10px 28px rgba(28, 36, 43, 0.07), 0 2px 6px rgba(28, 36, 43, 0.04);
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Noto Serif TC", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 250, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .back-link:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .brand-title-wrap h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Segmented Mode Switch in Header */
+    .variant-switch {
+      display: inline-flex;
+      background: var(--bg-deep);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .variant-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .variant-btn:hover {
+      color: var(--ink);
+    }
+
+    .variant-btn.is-active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .variant-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    .variant-btn.is-active .variant-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 22px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Workbench Two-Column Stage */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(350px, 0.88fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    /* 3D Viewport Stage */
+    .viewer-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewer-head {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-head-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cam-presets {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-soft);
+    }
+
+    .chip-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      user-select: none;
+    }
+
+    #wolf-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #wolf-3d-canvas:active {
+      cursor: grabbing;
+    }
+
+    .viewer-hint {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(255, 253, 250, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      color: var(--ink-2);
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .viewer-legend {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: rgba(255, 253, 250, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.73rem;
+      color: var(--ink-2);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .leg-line {
+      display: inline-block;
+      width: 16px;
+      height: 0;
+      border-top: 2px solid #0f172a;
+    }
+
+    .leg-line.mtn { border-top: 2px dashed var(--mountain); }
+    .leg-line.val { border-top: 2px dotted var(--valley); }
+    .leg-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid var(--rose);
+      background: #fff;
+      display: inline-block;
+    }
+
+    .viewer-toolbar {
+      padding: 13px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .explode-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 240px;
+    }
+
+    .explode-control label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .range-slider {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .viewer-toggles {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Right Control Panel */
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-section {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Full vs Half Comparison Tiles */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .compare-tile {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .compare-tile:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .compare-tile.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .compare-tile-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .compare-tile-desc {
+      font-size: 0.76rem;
+      color: var(--ink-2);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .compare-tile-meta {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Color Swatches */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .theme-swatch {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 7px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .theme-swatch:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .theme-swatch.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .swatch-tri {
+      width: 32px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(28, 36, 43, 0.18);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .swatch-tri span {
+      flex: 1;
+      height: 100%;
+    }
+
+    .swatch-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Scale Fit Controls */
+    .scale-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .scale-readout {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 52px;
+      text-align: right;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+
+    .preset-row .chip-btn {
+      flex: 1;
+      text-align: center;
+    }
+
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+    }
+
+    .metric-cell {
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .metric-lbl {
+      font-size: 0.69rem;
+      color: var(--muted);
+    }
+
+    /* Print Mode Radio Cards */
+    .print-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-card:hover { border-color: var(--border-strong); }
+
+    .mode-card.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mode-card-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mode-card-sub {
+      font-size: 0.72rem;
+      color: var(--ink-2);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .option-checks {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Action Buttons */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn {
+      appearance: none;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 11px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      box-shadow: 0 3px 10px rgba(29, 84, 65, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      padding: 9px 12px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--ink-2);
+    }
+
+    /* A4 Pattern Preview Section */
+    .pattern-section-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pattern-section-head h2 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pattern-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .page-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .part-chips-bar {
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .part-chips-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .part-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .part-chip:hover {
+      border-color: var(--border-strong);
+      background: #fff;
+    }
+
+    .part-chip.is-active {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    .part-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .svg-preview-stage {
+      padding: 24px;
+      background: #e9e3d8;
+      display: flex;
+      justify-content: center;
+    }
+
+    .svg-preview-stage.is-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .a4-sheet-frame {
+      background: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 4px;
+      box-shadow: 0 12px 32px rgba(28, 36, 43, 0.16), 0 1px 4px rgba(28, 36, 43, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(28, 36, 43, 0.12);
+    }
+
+    .svg-preview-stage.is-gallery .a4-sheet-frame {
+      max-width: none;
+    }
+
+    .papercraft-a4-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .papercraft-a4-svg .pc-island {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .papercraft-a4-svg .pc-island:hover {
+      filter: drop-shadow(0 0 1.4px rgba(180, 83, 9, 0.7));
+    }
+
+    /* Assembly Guide Section */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.85fr);
+      gap: 22px;
+    }
+
+    .guide-body {
+      padding: 20px 22px;
+    }
+
+    .guide-body h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .tips-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    .tips-list strong {
+      color: var(--ink);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 90;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Hidden Print Container (Exact 1:1 A4 Pages) */
+    #print-sheets-container {
+      display: none;
+    }
+
+    @media (max-width: 1020px) {
+      .workbench,
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+      .canvas-stage {
+        height: 430px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 14px; }
+      .page-shell { padding: 14px 14px 40px; }
+      .theme-grid { grid-template-columns: repeat(3, 1fr); }
+      .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+      .canvas-stage { height: 350px; }
+      .viewer-legend { display: none; }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .topbar,
+      .page-shell,
+      .toast {
+        display: none !important;
+      }
+      #print-sheets-container {
+        display: block !important;
+      }
+      .print-a4-page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .print-a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .print-a4-page svg {
+        display: block;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="../" class="back-link" aria-label="返回 Low Poly 紙雕彙整工坊">← Low Poly 彙整</a>
+        <a href="https://lewischen77.github.io/" class="back-link" aria-label="返回總入口網站">入口網站</a>
+        <div class="brand-title-wrap">
+          <h1>Low Poly 狼頭面具紙雕工坊</h1>
+          <div class="brand-sub">全臉／半臉雙款式 3D 結構模擬・自動編號展開圖・A4 1:1 實寸列印</div>
+        </div>
+      </div>
+      <div class="variant-switch" role="tablist" aria-label="面具款式切換">
+        <button type="button" id="top-btn-full" class="variant-btn is-active" data-variant="full" role="tab" aria-selected="true">
+          全臉面具 <span class="variant-tag" id="tag-full-pages">5 頁 A4</span>
+        </button>
+        <button type="button" id="top-btn-half" class="variant-btn" data-variant="half" role="tab" aria-selected="false">
+          半臉面具 <span class="variant-tag" id="tag-half-pages">4 頁 A4</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Primary Interactive Workbench -->
+    <section class="workbench" aria-label="3D 預覽與參數設定">
+      <!-- Left: 3D Interactive Stage -->
+      <div class="card viewer-card">
+        <div class="viewer-head">
+          <div class="viewer-head-title">
+            <span id="viewer-mask-title">全臉狼頭面具 3D 預覽</span>
+            <span class="variant-tag mono" id="viewer-face-count">128 面</span>
+          </div>
+          <div class="cam-presets">
+            <button type="button" class="chip-btn" data-cam="front">正面</button>
+            <button type="button" class="chip-btn is-active" data-cam="threequarter">3/4 視角</button>
+            <button type="button" class="chip-btn" data-cam="side">側面</button>
+            <button type="button" class="chip-btn" data-cam="top">俯視</button>
+            <button type="button" class="chip-btn" data-cam="inside">內部結構</button>
+            <button type="button" class="chip-btn" id="btn-autorotate">自動旋轉</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="wolf-3d-canvas" aria-label="Low Poly 狼頭面具 3D 互動檢視器"></canvas>
+          <div class="viewer-hint">拖曳旋轉・滾輪縮放・點擊面片定位零件</div>
+          <div class="viewer-legend">
+            <span class="leg-item"><span class="leg-line mtn"></span>山線(往後折)</span>
+            <span class="leg-item"><span class="leg-line val"></span>谷線(往前折)</span>
+            <span class="leg-item"><span class="leg-dot"></span>鬆緊帶孔</span>
+          </div>
+        </div>
+
+        <div class="viewer-toolbar">
+          <div class="explode-control">
+            <label for="explode-slider">爆炸拆解</label>
+            <input type="range" id="explode-slider" class="range-slider" min="0" max="100" value="0" />
+            <span class="mono" id="explode-readout" style="font-size:0.8rem;min-width:36px;text-align:right;">0%</span>
+          </div>
+          <div class="viewer-toggles">
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-show-folds" checked /> 顯示山/谷折線
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-color-part" /> 依零件分色
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-show-straps" checked /> 鬆緊帶孔位
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Maker Control Panel -->
+      <aside class="card control-panel" aria-label="面具規格與列印設定">
+        <div class="panel-section">
+          <div class="section-eyebrow">
+            <span>1. 選擇款式（全臉 / 半臉）</span>
+            <span class="mono" id="summary-seams-info">12 零件・57 組黏貼邊</span>
+          </div>
+          <div class="compare-grid">
+            <button type="button" class="compare-tile is-active" id="tile-full" data-variant="full">
+              <div class="compare-tile-title">全臉狼頭面具</div>
+              <div class="compare-tile-desc">完整額頭、立耳、長吻與立體下顎下巴（含隱蔽透氣口縫）</div>
+              <div class="compare-tile-meta" id="meta-full">128 面｜12 零件｜5 頁 A4</div>
+            </button>
+            <button type="button" class="compare-tile" id="tile-half" data-variant="half">
+              <div class="compare-tile-title">半臉狼頭面具</div>
+              <div class="compare-tile-desc">露出口鼻下方，好呼吸與說話，適合派對戲劇或快節奏課堂</div>
+              <div class="compare-tile-meta" id="meta-half">98 面｜9 零件｜4 頁 A4</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-eyebrow">
+            <span>2. 紙材與配色風格</span>
+            <span id="theme-active-name" style="color:var(--accent);font-weight:600;">經典灰狼</span>
+          </div>
+          <div class="theme-grid" id="theme-grid"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-eyebrow">
+            <span>3. 頭圍配戴尺寸微調</span>
+            <span style="font-weight:500;">國中生～成人通用</span>
+          </div>
+          <div class="scale-row">
+            <input type="range" id="scale-slider" class="range-slider" min="85" max="115" step="1" value="100" />
+            <span class="scale-readout" id="scale-readout">100%</span>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip-btn" data-scale="92">國中偏小 92%</button>
+            <button type="button" class="chip-btn is-active" data-scale="100">通用標準 100%</button>
+            <button type="button" class="chip-btn" data-scale="108">成人加大 108%</button>
+          </div>
+          <div class="metrics-bar">
+            <div class="metric-cell">
+              <div class="metric-val" id="m-width">220 mm</div>
+              <div class="metric-lbl">外觀總寬</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val" id="m-height">264 mm</div>
+              <div class="metric-lbl">總高(含耳)</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val" id="m-temple">168 mm</div>
+              <div class="metric-lbl">內太陽穴寬</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val" id="m-eye">79 mm</div>
+              <div class="metric-lbl">眼孔中心距</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-eyebrow">
+            <span>4. 展開圖列印方式</span>
+          </div>
+          <div class="print-mode-grid">
+            <div class="mode-card is-active" id="mode-front" data-mirror="false" role="button" tabindex="0">
+              <div class="mode-card-title">外觀顯色版（正面印）</div>
+              <div class="mode-card-sub">直接印出低多邊形配色與折線，剪折即完成</div>
+            </div>
+            <div class="mode-card" id="mode-inside" data-mirror="true" role="button" tabindex="0">
+              <div class="mode-card-title">無痕內摺版（背面鏡像）</div>
+              <div class="mode-card-sub">自動水平鏡像與反轉山谷線，線條全藏內側零痕跡</div>
+            </div>
+          </div>
+          <div class="option-checks">
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-show-numbers" checked /> 顯示黏貼邊編號
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-show-badges" checked /> 顯示零件名稱徽章
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="cta-stack">
+            <button type="button" class="btn btn-primary" id="btn-print-a4">
+              列印 A4 1:1 展開圖（共 <span id="btn-print-pages" class="mono">5</span> 頁）
+            </button>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="btn-dl-current-svg">
+                下載本頁 SVG
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-dl-all-svg">
+                下載全部頁面 SVG
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Interactive A4 Unfolded Pattern Preview -->
+    <section class="card" aria-label="A4 1:1 紙模型展開圖預覽">
+      <div class="pattern-section-head">
+        <div>
+          <h2>A4 1:1 展開圖預覽（零重疊・等長精準展開）</h2>
+          <div class="pattern-sub" id="pattern-audit-line">所有零件皆自動避開重疊並保留剪裁間距，頁底附 50mm 實寸校準尺。點選零件可與上方 3D 模型雙向連動高亮。</div>
+        </div>
+        <div class="page-tabs" id="page-tabs"></div>
+      </div>
+
+      <div class="part-chips-bar" id="part-chips-bar">
+        <span class="part-chips-label">零件索引：</span>
+      </div>
+
+      <div class="svg-preview-stage" id="svg-preview-stage"></div>
+    </section>
+
+    <!-- Assembly Guide & Classroom Tips -->
+    <section class="guide-grid" aria-label="組裝步驟與實作指南">
+      <div class="card guide-body">
+        <h2 id="guide-heading">建議組裝順序（全臉狼頭面具）</h2>
+        <ol class="step-list" id="assembly-steps"></ol>
+      </div>
+
+      <div class="card guide-body">
+        <h2>紙雕實作與列印技巧</h2>
+        <ul class="tips-list">
+          <li><strong>1:1 實寸列印確認</strong>：列印視窗請務必將縮放設為「<strong>實際大小 / 100%</strong>」（關閉符合紙張大小）。印出後用直尺量測頁底校準尺，須剛好為 <strong>50 mm（5 cm）</strong>。</li>
+          <li><strong>推薦紙張磅數</strong>：建議使用 <strong>180–250 gsm 丹迪紙、雲彩紙或美術卡紙</strong>。一般 70g 影印紙過軟，若只有影印紙可先貼在粉彩紙／西卡紙上再裁切。</li>
+          <li><strong>先劃壓線再折疊</strong>：折疊前用鐵尺搭配<strong>無水原子筆、鐵筆或美工刀背</strong>沿著藍／橘折線輕壓出溝槽，成品稜線才會像 3D 模型一樣銳利俐落。</li>
+          <li><strong>山線 vs 谷線記憶法</strong>：看著印字面，<strong>藍色長虛線（- -）為山線</strong>（紙面向後折、折痕凸起）；<strong>橘色點劃線（- · -）為谷線</strong>（紙面向前折、折痕凹進）。</li>
+          <li><strong>黏貼編號配對</strong>：每個灰色梯形黏貼邊上都有編號（如 <span class="mono">14</span>），只需塗薄薄一層白膠或保麗龍膠，對齊另一塊零件邊緣的相同編號黏牢並輕捏 5 秒即可。</li>
+          <li><strong>配戴鬆緊帶安裝</strong>：在兩側太陽穴紅色十字圓孔處打洞（建議背面先貼一小塊膠帶補強防撕裂），綁上 3–5 mm 扁平鬆緊帶即可穩固配戴。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Exact 1:1 A4 Print Container -->
+  <div id="print-sheets-container" aria-hidden="true"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="wolf-geometry.js"></script>
+  <script src="papercraft-unfolder.js"></script>
+  <script src="viewer3d.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        variant: 'full',       // 'full' | 'half'
+        themeId: 'timber',     // 'timber' | 'arctic' | 'obsidian' | 'copper' | 'blank'
+        scalePct: 100,         // 85..115
+        mirrorInside: false,   // false = front-print colored, true = mirrored inside-print
+        showNumbers: true,
+        showBadges: true,
+        activePage: 0,         // 0..pages.length-1, or -1 for gallery all-pages view
+        selectedIsland: -1,    // -1 = none
+        mesh: null,
+        unfold: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      // Initialize 3D Viewer
+      const viewer = new WolfViewer3D($('wolf-3d-canvas'), {
+        onInteract: () => {
+          $('btn-autorotate').classList.remove('is-active');
+        },
+        onSelectIsland: (islIdx) => {
+          if (islIdx === state.selectedIsland) {
+            setSelectedIsland(-1);
+          } else {
+            setSelectedIsland(islIdx, true);
+          }
+        }
+      });
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('is-visible'), 2400);
+      }
+
+      // Build theme swatch buttons
+      function initThemes() {
+        const grid = $('theme-grid');
+        grid.innerHTML = '';
+        for (const t of Object.values(WolfGeometry.THEMES)) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'theme-swatch' + (t.id === state.themeId ? ' is-active' : '');
+          btn.dataset.theme = t.id;
+          btn.innerHTML = `
+            <span class="swatch-tri">
+              <span style="background:${t.colors.crown}"></span>
+              <span style="background:${t.colors.cheekRuff}"></span>
+              <span style="background:${t.colors.earInner}"></span>
+            </span>
+            <span class="swatch-name">${t.name}</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.themeId = t.id;
+            updateThemeUI();
+            viewer.setThemeColors(WolfGeometry.THEMES[state.themeId].colors);
+            renderPatternPreview();
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function updateThemeUI() {
+        const t = WolfGeometry.THEMES[state.themeId];
+        $('theme-active-name').textContent = t.name;
+        document.querySelectorAll('.theme-swatch').forEach(el => {
+          el.classList.toggle('is-active', el.dataset.theme === state.themeId);
+        });
+      }
+
+      function computeQuickSummary(variant, scaleFactor) {
+        const m = WolfGeometry.buildWolfMesh(variant, scaleFactor);
+        const u = PapercraftUnfolder.unfoldMask(m, { mirrorForInsidePrint: state.mirrorInside });
+        return { faces: m.faces.length, islands: u.islands.length, pages: u.pages.length };
+      }
+
+      function rebuildModel() {
+        const scaleFactor = state.scalePct / 100;
+        state.mesh = WolfGeometry.buildWolfMesh(state.variant, scaleFactor);
+        state.unfold = PapercraftUnfolder.unfoldMask(state.mesh, {
+          mirrorForInsidePrint: state.mirrorInside
+        });
+
+        if (state.selectedIsland >= state.unfold.islands.length) {
+          state.selectedIsland = -1;
+        }
+        if (state.activePage >= state.unfold.pages.length) {
+          state.activePage = 0;
+        }
+
+        const theme = WolfGeometry.THEMES[state.themeId];
+        viewer.setData(state.mesh, state.unfold, theme.colors);
+        viewer.setOptions({ highlightIslandIdx: state.selectedIsland });
+
+        updateStatsUI();
+        renderPageTabs();
+        renderPartChips();
+        renderPatternPreview();
+        renderAssemblyGuide();
+      }
+
+      function updateStatsUI() {
+        const m = state.mesh;
+        const u = state.unfold;
+        const isFull = state.variant === 'full';
+
+        // Variant switches sync
+        $('top-btn-full').classList.toggle('is-active', isFull);
+        $('top-btn-half').classList.toggle('is-active', !isFull);
+        $('top-btn-full').setAttribute('aria-selected', String(isFull));
+        $('top-btn-half').setAttribute('aria-selected', String(!isFull));
+        $('tile-full').classList.toggle('is-active', isFull);
+        $('tile-half').classList.toggle('is-active', !isFull);
+
+        // Update both variant quick summaries for current scale
+        const sf = state.scalePct / 100;
+        const fullInfo = isFull
+          ? { faces: m.faces.length, islands: u.islands.length, pages: u.pages.length }
+          : computeQuickSummary('full', sf);
+        const halfInfo = !isFull
+          ? { faces: m.faces.length, islands: u.islands.length, pages: u.pages.length }
+          : computeQuickSummary('half', sf);
+
+        $('tag-full-pages').textContent = `${fullInfo.pages} 頁 A4`;
+        $('tag-half-pages').textContent = `${halfInfo.pages} 頁 A4`;
+        $('meta-full').textContent = `${fullInfo.faces} 面｜${fullInfo.islands} 零件｜${fullInfo.pages} 頁 A4`;
+        $('meta-half').textContent = `${halfInfo.faces} 面｜${halfInfo.islands} 零件｜${halfInfo.pages} 頁 A4`;
+
+        $('viewer-mask-title').textContent = `${m.name} 3D 預覽`;
+        $('viewer-face-count').textContent = `${m.faces.length} 面`;
+        $('summary-seams-info').textContent = `${u.islands.length} 零件・${u.totalSeamPairs} 組黏貼邊`;
+        $('btn-print-pages').textContent = String(u.pages.length);
+
+        // Live millimeter dimensions
+        $('m-width').textContent = `${Math.round(m.bounds.width)} mm`;
+        $('m-height').textContent = `${Math.round(m.bounds.height)} mm`;
+        $('m-temple').textContent = `${Math.round(m.bounds.innerTempleWidth)} mm`;
+        $('m-eye').textContent = `${Math.round(m.bounds.eyeCenterDist)} mm`;
+
+        // Scale presets active highlight
+        document.querySelectorAll('[data-scale]').forEach(btn => {
+          btn.classList.toggle('is-active', Number(btn.dataset.scale) === state.scalePct);
+        });
+        $('scale-readout').textContent = `${state.scalePct}%`;
+
+        // Print mode cards
+        $('mode-front').classList.toggle('is-active', !state.mirrorInside);
+        $('mode-inside').classList.toggle('is-active', state.mirrorInside);
+
+        const modeDesc = state.mirrorInside
+          ? '無痕內摺版（自動水平鏡像＋反轉山谷折線，線條全藏面具內側）'
+          : '外觀顯色版（正面直接列印低多邊形色塊與折線）';
+        $('pattern-audit-line').textContent =
+          `${m.name} ${state.scalePct}% ｜ 共 ${u.pages.length} 頁 A4・${u.islands.length} 零件・${u.totalSeamPairs} 組編號黏貼邊・${modeDesc}`;
+      }
+
+      function renderPageTabs() {
+        const tabs = $('page-tabs');
+        tabs.innerHTML = '';
+        for (let i = 0; i < state.unfold.pages.length; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn' + (state.activePage === i ? ' is-active' : '');
+          btn.textContent = `第 ${i + 1} 頁`;
+          btn.addEventListener('click', () => {
+            state.activePage = i;
+            renderPageTabs();
+            renderPatternPreview();
+          });
+          tabs.appendChild(btn);
+        }
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'chip-btn' + (state.activePage === -1 ? ' is-active' : '');
+        allBtn.textContent = `全部 ${state.unfold.pages.length} 頁總覽`;
+        allBtn.addEventListener('click', () => {
+          state.activePage = -1;
+          renderPageTabs();
+          renderPatternPreview();
+        });
+        tabs.appendChild(allBtn);
+      }
+
+      function renderPartChips() {
+        const bar = $('part-chips-bar');
+        bar.innerHTML = '<span class="part-chips-label">零件索引（點選連動 3D）：</span>';
+
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'part-chip' + (state.selectedIsland === -1 ? ' is-active' : '');
+        resetBtn.textContent = '顯示全部';
+        resetBtn.addEventListener('click', () => setSelectedIsland(-1));
+        bar.appendChild(resetBtn);
+
+        for (const isl of state.unfold.islands) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'part-chip' + (state.selectedIsland === isl.index ? ' is-active' : '');
+          btn.innerHTML = `<span class="part-dot" style="background:${isl.groupColor}"></span><span class="mono" style="font-weight:700;">${isl.code}</span> ${isl.groupName} <span class="mono" style="color:var(--muted);font-size:0.7rem;">P${isl.pageNumber}</span>`;
+          btn.addEventListener('click', () => {
+            if (state.selectedIsland === isl.index) {
+              setSelectedIsland(-1);
+            } else {
+              setSelectedIsland(isl.index, true);
+            }
+          });
+          bar.appendChild(btn);
+        }
+      }
+
+      function setSelectedIsland(islIdx, jumpToPage = false) {
+        state.selectedIsland = islIdx;
+        viewer.setOptions({ highlightIslandIdx: islIdx });
+        if (jumpToPage && islIdx >= 0 && state.unfold.islands[islIdx]) {
+          const targetPage = state.unfold.islands[islIdx].pageNumber - 1;
+          if (state.activePage !== -1 && state.activePage !== targetPage) {
+            state.activePage = targetPage;
+            renderPageTabs();
+          }
+        }
+        renderPartChips();
+        renderPatternPreview();
+      }
+
+      function getRenderOpts(forPrint = false) {
+        const theme = WolfGeometry.THEMES[state.themeId];
+        return {
+          themeColors: theme.colors,
+          fillColors: state.themeId !== 'blank' && !state.mirrorInside,
+          showNumbers: state.showNumbers,
+          showBadges: state.showBadges,
+          highlightIslandIdx: forPrint ? -1 : state.selectedIsland,
+          forPrint,
+          maskTitle: state.mesh.name
+        };
+      }
+
+      function renderPatternPreview() {
+        const stage = $('svg-preview-stage');
+        const opts = getRenderOpts(false);
+        const isGallery = state.activePage === -1;
+        stage.classList.toggle('is-gallery', isGallery);
+        stage.innerHTML = '';
+
+        const pagesToRender = isGallery
+          ? state.unfold.pages.map((_, idx) => idx)
+          : [state.activePage];
+
+        for (const pIdx of pagesToRender) {
+          const frame = document.createElement('div');
+          frame.className = 'a4-sheet-frame';
+          frame.innerHTML = PapercraftUnfolder.renderPageSVG(state.unfold, pIdx, opts);
+
+          // Bind click on SVG islands to highlight in 3D viewer!
+          frame.querySelectorAll('.pc-island').forEach(g => {
+            g.addEventListener('click', () => {
+              const idx = Number(g.dataset.island);
+              setSelectedIsland(state.selectedIsland === idx ? -1 : idx, false);
+            });
+          });
+          stage.appendChild(frame);
+        }
+      }
+
+      function renderAssemblyGuide() {
+        const isFull = state.variant === 'full';
+        $('guide-heading').textContent = `建議組裝順序（${isFull ? '全臉' : '半臉'}狼頭面具）`;
+
+        const steps = [
+          {
+            title: '列印、壓折線與剪裁',
+            desc: '以 A4「實際大小 100%」印出所有頁面並確認頁底校準尺為 50mm。先用尺與無水原子筆沿藍／橘折線壓痕，再沿黑色外框實線剪下各零件（勿剪掉灰色梯形黏貼邊）。'
+          },
+          {
+            title: '組裝立體鼻吻部（零件 A）',
+            desc: '先從最前端的黑色鼻頭與長吻開始，依折線將山線往後折、谷線往前折，對齊相同編號將鼻吻兩側黏合成立體錐狀。'
+          },
+          {
+            title: '接合額頭與銳利眉骨（零件 B）',
+            desc: '將額頭與雙眉骨組件折出立體眉脊，依序對齊鼻樑與眼眶上緣編號與鼻吻部（A）黏合，此時狼眼輪廓已清晰成形。'
+          },
+          {
+            title: '立起雙側尖耳（零件 C、D）',
+            desc: '分別將右耳（C）與左耳（D）的內耳凹槽（橘色谷線）與外耳背脊（藍色山線）折出立體角錐，再黏接回額頭兩側耳座。'
+          },
+          {
+            title: '包覆兩側臉頰與幾何鬢毛（零件 E、F）',
+            desc: '將右臉頰（E）與左臉頰（F）沿眼眶外側與嘴角編號黏合，做出向兩側展開的俐落狼頰鬃毛輪廓。'
+          }
+        ];
+
+        if (isFull) {
+          steps.push({
+            title: '接上立體下巴與下顎側毛（零件 G、H、I）',
+            desc: '先將下巴前段（G）與兩側下顎毛（H、I）各自黏合成 U 型下顎槽，再對準兩側嘴角與下頰邊緣編號黏牢，保留正面細長透氣口縫。'
+          });
+        }
+
+        steps.push({
+          title: '打孔穿戴鬆緊帶與補強',
+          desc: isFull
+            ? '在太陽穴與下顎兩側共 4 處紅色十字圓孔背面貼膠帶補強後打洞，穿上兩條鬆緊帶（或 Y 字頭帶）調整貼合度，即可威風試戴！'
+            : '在左右太陽穴 2 處紅色十字圓孔背面貼透明膠帶補強後打洞，綁上適長鬆緊帶（可加海綿鼻墊增加舒適度），即可輕鬆配戴！'
+        });
+
+        const list = $('assembly-steps');
+        list.innerHTML = steps.map((s, idx) => `
+          <li class="step-item">
+            <div class="step-num">${idx + 1}</div>
+            <div>
+              <div class="step-title">${s.title}</div>
+              <div class="step-desc">${s.desc}</div>
+            </div>
+          </li>
+        `).join('');
+      }
+
+      // Print all A4 pages at exact 1:1 mm scale
+      function printAllA4() {
+        const container = $('print-sheets-container');
+        const opts = getRenderOpts(true);
+        container.innerHTML = '';
+        for (let i = 0; i < state.unfold.pages.length; i++) {
+          const div = document.createElement('div');
+          div.className = 'print-a4-page';
+          div.innerHTML = PapercraftUnfolder.renderPageSVG(state.unfold, i, opts);
+          container.appendChild(div);
+        }
+        window.print();
+      }
+
+      function downloadSVGPage(pageIdx) {
+        const opts = getRenderOpts(true);
+        const svgStr = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+          PapercraftUnfolder.renderPageSVG(state.unfold, pageIdx, opts);
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const modeSlug = state.mirrorInside ? 'inside-mirror' : state.themeId;
+        a.href = url;
+        a.download = `wolf-mask-${state.variant}-${state.scalePct}pct-${modeSlug}-p${pageIdx + 1}.svg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function downloadAllSVGs() {
+        const total = state.unfold.pages.length;
+        for (let i = 0; i < total; i++) {
+          setTimeout(() => downloadSVGPage(i), i * 260);
+        }
+        showToast(`已開始下載全部 ${total} 頁 1:1 mm SVG 檔案`);
+      }
+
+      // Bind UI Events
+      document.querySelectorAll('[data-variant]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.variant;
+          if (v === state.variant) return;
+          state.variant = v;
+          state.selectedIsland = -1;
+          state.activePage = 0;
+          rebuildModel();
+        });
+      });
+
+      document.querySelectorAll('[data-cam]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          $('btn-autorotate').classList.remove('is-active');
+          viewer.setViewPreset(btn.dataset.cam);
+        });
+      });
+
+      $('btn-autorotate').addEventListener('click', (e) => {
+        const next = !viewer.autoRotate;
+        viewer.setOptions({ autoRotate: next });
+        e.currentTarget.classList.toggle('is-active', next);
+      });
+
+      $('explode-slider').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        $('explode-readout').textContent = `${val}%`;
+        viewer.setOptions({ explode: val / 100 });
+      });
+
+      $('chk-show-folds').addEventListener('change', (e) => {
+        viewer.setOptions({ showFolds: e.target.checked });
+      });
+      $('chk-color-part').addEventListener('change', (e) => {
+        viewer.setOptions({ colorByPart: e.target.checked });
+      });
+      $('chk-show-straps').addEventListener('change', (e) => {
+        viewer.setOptions({ showStraps: e.target.checked });
+      });
+
+      $('scale-slider').addEventListener('input', (e) => {
+        state.scalePct = Number(e.target.value);
+        rebuildModel();
+      });
+
+      document.querySelectorAll('[data-scale]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scalePct = Number(btn.dataset.scale);
+          $('scale-slider').value = String(state.scalePct);
+          rebuildModel();
+        });
+      });
+
+      function setMirrorMode(mirror) {
+        if (state.mirrorInside === mirror) return;
+        state.mirrorInside = mirror;
+        rebuildModel();
+      }
+
+      ['mode-front', 'mode-inside'].forEach(id => {
+        const el = $(id);
+        const handler = () => setMirrorMode(el.dataset.mirror === 'true');
+        el.addEventListener('click', handler);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handler();
+          }
+        });
+      });
+
+      $('chk-show-numbers').addEventListener('change', (e) => {
+        state.showNumbers = e.target.checked;
+        renderPatternPreview();
+      });
+      $('chk-show-badges').addEventListener('change', (e) => {
+        state.showBadges = e.target.checked;
+        renderPatternPreview();
+      });
+
+      $('btn-print-a4').addEventListener('click', printAllA4);
+
+      $('btn-dl-current-svg').addEventListener('click', () => {
+        const pIdx = state.activePage >= 0 ? state.activePage : 0;
+        downloadSVGPage(pIdx);
+        showToast(`已下載第 ${pIdx + 1} 頁 1:1 mm SVG`);
+      });
+
+      $('btn-dl-all-svg').addEventListener('click', downloadAllSVGs);
+
+      // Boot
+      initThemes();
+      rebuildModel();
+    })();
+  </script>
+</body>
+</html>
