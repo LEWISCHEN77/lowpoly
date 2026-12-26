@@ -688,9 +688,18 @@
       }
     }
 
+    const headCircCm = mesh.headCircCm != null
+      ? mesh.headCircCm
+      : Math.round(62 * (mesh.scaleFactor || 1) * 10) / 10;
+    const innerTempleWidth = (mesh.bounds && mesh.bounds.innerTempleWidth != null)
+      ? mesh.bounds.innerTempleWidth
+      : null;
+
     return {
       variant: mesh.variant,
       scaleFactor: mesh.scaleFactor,
+      headCircCm,
+      innerTempleWidth,
       mirrorForInsidePrint: mirror,
       islands,
       pages,
@@ -703,120 +712,222 @@
   }
 
   /**
-   * MaxRects Best-Short-Side-Fit 2D bin packing onto A4 sheets (allows 90° rotation).
+   * MaxRects 2D bin packing onto A4 sheets (allows 90° rotation).
+   * Tries multiple island sort orders and placement heuristics (BSSF, BLSF, BAF)
+   * and returns the fewest-page, most compact layout with >= ISLAND_GAP scissor margin.
    */
   function packIslandsToA4(islands) {
-    // Sort islands by descending max dimension, then area
-    const sorted = islands.slice().sort((a, b) => {
-      const ma = Math.max(a.width, a.height);
-      const mb = Math.max(b.width, b.height);
-      if (Math.abs(mb - ma) > 2) return mb - ma;
-      return (b.width * b.height) - (a.width * a.height);
-    });
+    const sortOrders = [
+      (a, b) => {
+        const ma = Math.max(a.width, a.height);
+        const mb = Math.max(b.width, b.height);
+        if (Math.abs(mb - ma) > 1.5) return mb - ma;
+        return (b.width * b.height) - (a.width * a.height);
+      },
+      (a, b) => {
+        if (Math.abs(b.height - a.height) > 1.5) return b.height - a.height;
+        return b.width - a.width;
+      },
+      (a, b) => {
+        if (Math.abs(b.width - a.width) > 1.5) return b.width - a.width;
+        return b.height - a.height;
+      },
+      (a, b) => {
+        const aa = a.width * a.height;
+        const ab = b.width * b.height;
+        if (Math.abs(ab - aa) > 10) return ab - aa;
+        return Math.max(b.width, b.height) - Math.max(a.width, a.height);
+      },
+      (a, b) => {
+        const pa = a.width + a.height;
+        const pb = b.width + b.height;
+        if (Math.abs(pb - pa) > 1.5) return pb - pa;
+        return (b.width * b.height) - (a.width * a.height);
+      },
+      (a, b) => {
+        const ma = Math.min(a.width, a.height);
+        const mb = Math.min(b.width, b.height);
+        if (Math.abs(mb - ma) > 1.5) return mb - ma;
+        return (b.width * b.height) - (a.width * a.height);
+      }
+    ];
 
-    const pages = [];
+    const heuristics = ['bssf', 'blsf', 'baf'];
 
-    function createPage() {
-      return {
-        pageNumber: pages.length + 1,
-        freeRects: [{ x: PRINT_X0, y: PRINT_Y0, w: PRINT_W, h: PRINT_H }],
-        placements: []
-      };
-    }
+    function runPackAttempt(sorted, heuristic) {
+      const pages = [];
+      let fallbackCount = 0;
 
-    function tryPlaceOnPage(page, isl) {
-      const pad = ISLAND_GAP;
-      let best = null;
+      function createPage() {
+        return {
+          pageNumber: pages.length + 1,
+          freeRects: [{ x: PRINT_X0, y: PRINT_Y0, w: PRINT_W, h: PRINT_H }],
+          placements: []
+        };
+      }
 
-      for (let i = 0; i < page.freeRects.length; i++) {
-        const r = page.freeRects[i];
-        // Try unrotated
-        const w0 = isl.width + pad;
-        const h0 = isl.height + pad;
-        if (w0 <= r.w + 0.01 && h0 <= r.h + 0.01) {
-          const shortSide = Math.min(r.w - w0, r.h - h0);
-          const longSide = Math.max(r.w - w0, r.h - h0);
-          if (!best || shortSide < best.shortSide || (shortSide === best.shortSide && longSide < best.longSide)) {
-            best = { x: r.x, y: r.y, w: isl.width, h: isl.height, rotated: false, shortSide, longSide };
+      function scorePlacement(r, w, h) {
+        const remW = r.w - w;
+        const remH = r.h - h;
+        const shortSide = Math.min(remW, remH);
+        const longSide = Math.max(remW, remH);
+        const areaWaste = r.w * r.h - w * h;
+        if (heuristic === 'blsf') {
+          return [longSide, shortSide, areaWaste];
+        }
+        if (heuristic === 'baf') {
+          return [areaWaste, shortSide, longSide];
+        }
+        return [shortSide, longSide, areaWaste];
+      }
+
+      function isBetterScore(a, b) {
+        if (!b) return true;
+        if (a[0] !== b[0]) return a[0] < b[0];
+        if (a[1] !== b[1]) return a[1] < b[1];
+        return a[2] < b[2];
+      }
+
+      function tryPlaceOnPage(page, isl) {
+        const pad = ISLAND_GAP;
+        let best = null;
+        let bestScore = null;
+
+        const maxRight = PRINT_X0 + PRINT_W;
+        const maxBottom = PRINT_Y0 + PRINT_H;
+
+        for (let i = 0; i < page.freeRects.length; i++) {
+          const r = page.freeRects[i];
+          const atRightEdge = (r.x + r.w >= maxRight - 0.01);
+          const atBottomEdge = (r.y + r.h >= maxBottom - 0.01);
+          const padR = atRightEdge ? 0 : pad;
+          const padB = atBottomEdge ? 0 : pad;
+
+          // Candidate orientations: unrotated and 90° rotated
+          const candidates = [
+            { w: isl.width, h: isl.height, rotated: false },
+            { w: isl.height, h: isl.width, rotated: true }
+          ];
+          for (const c of candidates) {
+            const needW = c.w + padR;
+            const needH = c.h + padB;
+            if (needW <= r.w + 0.01 && needH <= r.h + 0.01) {
+              const sc = scorePlacement(r, c.w, c.h);
+              if (isBetterScore(sc, bestScore)) {
+                bestScore = sc;
+                best = { x: r.x, y: r.y, w: c.w, h: c.h, rotated: c.rotated };
+              }
+            }
           }
         }
-        // Try 90° rotated
-        const w1 = isl.height + pad;
-        const h1 = isl.width + pad;
-        if (w1 <= r.w + 0.01 && h1 <= r.h + 0.01) {
-          const shortSide = Math.min(r.w - w1, r.h - h1);
-          const longSide = Math.max(r.w - w1, r.h - h1);
-          if (!best || shortSide < best.shortSide || (shortSide === best.shortSide && longSide < best.longSide)) {
-            best = { x: r.x, y: r.y, w: isl.height, h: isl.width, rotated: true, shortSide, longSide };
+
+        if (!best) return false;
+
+        // Reserve scissor gap on right/bottom when splitting free rects
+        // so any subsequent placement maintains >= ISLAND_GAP spacing.
+        const used = { x: best.x, y: best.y, w: best.w + pad, h: best.h + pad };
+        const nextFree = [];
+        for (const fr of page.freeRects) {
+          if (!rectsIntersect(fr, used)) {
+            nextFree.push(fr);
+            continue;
+          }
+          if (used.x > fr.x) {
+            nextFree.push({ x: fr.x, y: fr.y, w: used.x - fr.x, h: fr.h });
+          }
+          if (used.x + used.w < fr.x + fr.w) {
+            nextFree.push({ x: used.x + used.w, y: fr.y, w: (fr.x + fr.w) - (used.x + used.w), h: fr.h });
+          }
+          if (used.y > fr.y) {
+            nextFree.push({ x: fr.x, y: fr.y, w: fr.w, h: used.y - fr.y });
+          }
+          if (used.y + used.h < fr.y + fr.h) {
+            nextFree.push({ x: fr.x, y: used.y + used.h, w: fr.w, h: (fr.y + fr.h) - (used.y + used.h) });
+          }
+        }
+
+        page.freeRects = pruneFreeRects(nextFree);
+        page.placements.push({
+          island: isl,
+          x: best.x,
+          y: best.y,
+          w: best.w,
+          h: best.h,
+          rotated: best.rotated
+        });
+        return true;
+      }
+
+      for (const isl of sorted) {
+        let placed = false;
+        for (const p of pages) {
+          if (tryPlaceOnPage(p, isl)) {
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) {
+          const p = createPage();
+          pages.push(p);
+          if (!tryPlaceOnPage(p, isl)) {
+            fallbackCount++;
+            p.placements.push({
+              island: isl,
+              x: PRINT_X0,
+              y: PRINT_Y0,
+              w: isl.width,
+              h: isl.height,
+              rotated: false
+            });
           }
         }
       }
 
-      if (!best) return false;
+      // Compute compactness metric on the last page (prefer fuller early pages, tidier last page)
+      const lastPage = pages[pages.length - 1];
+      let lastMaxY = PRINT_Y0;
+      let lastArea = 0;
+      if (lastPage) {
+        for (const pl of lastPage.placements) {
+          if (pl.y + pl.h > lastMaxY) lastMaxY = pl.y + pl.h;
+          lastArea += pl.w * pl.h;
+        }
+      }
 
-      // Commit placement and split overlapping free rects (MaxRects)
-      const used = { x: best.x, y: best.y, w: best.w + pad, h: best.h + pad };
-      const nextFree = [];
-      for (const fr of page.freeRects) {
-        if (!rectsIntersect(fr, used)) {
-          nextFree.push(fr);
+      return { pages, fallbackCount, lastMaxY, lastArea };
+    }
+
+    let bestAttempt = null;
+    for (const cmp of sortOrders) {
+      const sorted = islands.slice().sort(cmp);
+      for (const h of heuristics) {
+        const attempt = runPackAttempt(sorted, h);
+        if (!bestAttempt) {
+          bestAttempt = attempt;
           continue;
         }
-        // Left slice
-        if (used.x > fr.x) {
-          nextFree.push({ x: fr.x, y: fr.y, w: used.x - fr.x, h: fr.h });
+        if (attempt.fallbackCount !== bestAttempt.fallbackCount) {
+          if (attempt.fallbackCount < bestAttempt.fallbackCount) bestAttempt = attempt;
+          continue;
         }
-        // Right slice
-        if (used.x + used.w < fr.x + fr.w) {
-          nextFree.push({ x: used.x + used.w, y: fr.y, w: (fr.x + fr.w) - (used.x + used.w), h: fr.h });
+        if (attempt.pages.length !== bestAttempt.pages.length) {
+          if (attempt.pages.length < bestAttempt.pages.length) bestAttempt = attempt;
+          continue;
         }
-        // Top slice
-        if (used.y > fr.y) {
-          nextFree.push({ x: fr.x, y: fr.y, w: fr.w, h: used.y - fr.y });
-        }
-        // Bottom slice
-        if (used.y + used.h < fr.y + fr.h) {
-          nextFree.push({ x: fr.x, y: used.y + used.h, w: fr.w, h: (fr.y + fr.h) - (used.y + used.h) });
+        // Tie-break: prefer smaller footprint on the last page (cleaner final sheet)
+        if (attempt.lastArea < bestAttempt.lastArea - 50) {
+          bestAttempt = attempt;
+        } else if (Math.abs(attempt.lastArea - bestAttempt.lastArea) <= 50 && attempt.lastMaxY < bestAttempt.lastMaxY) {
+          bestAttempt = attempt;
         }
       }
-
-      // Prune redundant rects contained inside other free rects
-      page.freeRects = pruneFreeRects(nextFree);
-      isl.pageNumber = page.pageNumber;
-      page.placements.push({
-        island: isl,
-        x: best.x,
-        y: best.y,
-        w: best.w,
-        h: best.h,
-        rotated: best.rotated
-      });
-      return true;
     }
 
-    for (const isl of sorted) {
-      let placed = false;
-      for (const p of pages) {
-        if (tryPlaceOnPage(p, isl)) {
-          placed = true;
-          break;
-        }
-      }
-      if (!placed) {
-        const p = createPage();
-        pages.push(p);
-        if (!tryPlaceOnPage(p, isl)) {
-          // Emergency fallback: center on fresh page even if slightly oversized
-          p.placements.push({
-            island: isl,
-            x: PRINT_X0,
-            y: PRINT_Y0,
-            w: isl.width,
-            h: isl.height,
-            rotated: false
-          });
-          isl.pageNumber = p.pageNumber;
-        }
+    // Assign pageNumber only from the winning layout
+    const pages = bestAttempt ? bestAttempt.pages : [];
+    for (const p of pages) {
+      for (const pl of p.placements) {
+        pl.island.pageNumber = p.pageNumber;
       }
     }
 
@@ -894,11 +1005,28 @@
 
     // Header Bar
     const modeTag = mirror ? '無痕內摺版（背面鏡像列印）' : '外觀顯色版（正面列印）';
+    const headCircVal = unfoldResult.headCircCm != null
+      ? unfoldResult.headCircCm
+      : (opts.headCircCm != null ? opts.headCircCm : null);
+    const innerTempleVal = unfoldResult.innerTempleWidth != null
+      ? unfoldResult.innerTempleWidth
+      : (opts.innerTempleWidth != null ? opts.innerTempleWidth : null);
+    let sizeMeta = `比例 ${scalePct}%`;
+    if (headCircVal != null) {
+      const hcStr = Number(headCircVal) % 1 === 0 ? String(Math.round(headCircVal)) : Number(headCircVal).toFixed(1);
+      sizeMeta = innerTempleVal != null
+        ? `頭圍 ${hcStr} cm（內太陽穴寬 ${Math.round(innerTempleVal)} mm）`
+        : `頭圍 ${hcStr} cm`;
+    }
+    const partCodes = page.placements
+      .map(pl => pl.island.code)
+      .join(', ');
+
     svg += `  <g font-family="'Noto Sans TC', sans-serif" fill="#1e293b">\n`;
-    svg += `    <text x="${PRINT_X0}" y="10.2" font-size="4.4" font-weight="700">LOW POLY ${escapeXml(maskTitle)} — 紙模型展開圖</text>\n`;
-    svg += `    <text x="${PRINT_X0}" y="14.6" font-size="2.7" fill="#475569">${escapeXml(modeTag)} ｜ 比例 ${scalePct}% ｜ 建議紙張：180–250g 丹迪紙 / 雲彩紙</text>\n`;
-    svg += `    <text x="${A4_W - MARGIN_X}" y="10.5" font-size="4.0" font-weight="700" text-anchor="end">第 ${page.pageNumber} / ${unfoldResult.pages.length} 頁</text>\n`;
-    svg += `    <text x="${A4_W - MARGIN_X}" y="14.6" font-size="2.5" fill="#64748b" text-anchor="end">實線=裁切　長虛線(- -)=山線往後折　點劃線(-·-)=谷線往前折</text>\n`;
+    svg += `    <text x="${PRINT_X0}" y="9.4" font-size="4.2" font-weight="700">LOW POLY ${escapeXml(maskTitle)} — 紙模型展開圖</text>\n`;
+    svg += `    <text x="${PRINT_X0}" y="14.0" font-size="2.6" fill="#475569">${escapeXml(modeTag)} ｜ ${escapeXml(sizeMeta)} ｜ 建議 180–250g 卡紙</text>\n`;
+    svg += `    <text x="${A4_W - MARGIN_X}" y="9.6" font-size="4.0" font-weight="700" text-anchor="end">第 ${page.pageNumber} / ${unfoldResult.pages.length} 頁</text>\n`;
+    svg += `    <text x="${A4_W - MARGIN_X}" y="14.0" font-size="2.6" font-weight="600" fill="#1e293b" text-anchor="end">本頁零件：${escapeXml(partCodes)}</text>\n`;
     svg += `    <line x1="${PRINT_X0}" y1="16.5" x2="${A4_W - MARGIN_X}" y2="16.5" stroke="#94a3b8" stroke-width="0.25" />\n`;
     svg += `  </g>\n`;
 
@@ -970,6 +1098,18 @@
         for (const sf of isl.svgFaces) {
           faceCenterMap.set(sf.faceId, mapPt(sf.centroid));
         }
+        const badgePt = showBadges ? mapPt(isl.labelPos) : null;
+        const anchorPts = isl.svgAnchors.map(a => mapPt(a.pt));
+
+        const hitsObstacle = (px, py) => {
+          if (badgePt && Math.abs(px - badgePt[0]) < 7.6 && Math.abs(py - badgePt[1]) < 4.0) {
+            return true;
+          }
+          for (const ap of anchorPts) {
+            if (Math.hypot(px - ap[0], py - ap[1]) < 4.0) return true;
+          }
+          return false;
+        };
 
         for (const e of isl.svgEdges) {
           if (e.kind !== 'seam') continue;
@@ -991,7 +1131,7 @@
               const tx = (tPts[0][0] + tPts[1][0] + tPts[2][0] + tPts[3][0]) / 4;
               const ty = (tPts[0][1] + tPts[1][1] + tPts[2][1] + tPts[3][1]) / 4;
               const fSize = edgeLen < 16 ? 2.1 : 2.5;
-              svg += `    <text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" font-family="'JetBrains Mono', monospace" font-size="${fSize}" font-weight="600" fill="#334155" text-anchor="middle" dominant-baseline="central" transform="rotate(${angleDeg.toFixed(1)} ${tx.toFixed(2)} ${ty.toFixed(2)})">${e.seamNo}</text>\n`;
+              svg += `    <text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" font-family="'JetBrains Mono', monospace" font-size="${fSize}" font-weight="700" fill="#1e293b" stroke="#f1f5f9" stroke-width="0.55" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central" transform="rotate(${angleDeg.toFixed(1)} ${tx.toFixed(2)} ${ty.toFixed(2)})">${e.seamNo}</text>\n`;
             }
           } else {
             // Put matching number just inside the receiving triangle edge
@@ -1000,15 +1140,38 @@
               const vx = fc[0] - mx;
               const vy = fc[1] - my;
               const vd = Math.hypot(vx, vy) || 1;
-              const offset = Math.min(2.8, vd * 0.36);
-              const nx = mx + (vx / vd) * offset;
-              const ny = my + (vy / vd) * offset;
+              let offset = Math.min(2.8, vd * 0.36);
+              let nx = mx + (vx / vd) * offset;
+              let ny = my + (vy / vd) * offset;
+
+              // Nudge away from part badge or strap punch hole if overlapping
+              if (hitsObstacle(nx, ny)) {
+                const ux = (b[0] - a[0]) / edgeLen;
+                const uy = (b[1] - a[1]) / edgeLen;
+                const shift = Math.min(edgeLen * 0.28, 7.5);
+                const cands = [
+                  [mx + (vx / vd) * Math.min(1.8, vd * 0.24), my + (vy / vd) * Math.min(1.8, vd * 0.24)],
+                  [nx + ux * shift, ny + uy * shift],
+                  [nx - ux * shift, ny - uy * shift]
+                ];
+                for (const c of cands) {
+                  if (!hitsObstacle(c[0], c[1])) {
+                    nx = c[0];
+                    ny = c[1];
+                    break;
+                  }
+                }
+              }
+
               const fSize = edgeLen < 16 ? 2.0 : 2.4;
-              // Choose readable ink contrast if dark theme facet is filled
+              // Choose readable ink contrast + subtle white halo for dark fills and fold lines
               const sf = isl.svgFaces.find(s => s.faceId === e.faceId);
               const bgHex = (fillColors && !mirror && sf) ? (themeColors[sf.colorKey] || '#ffffff') : '#ffffff';
-              const textFill = isDarkHex(bgHex) ? '#f8fafc' : '#0f172a';
-              svg += `    <text x="${nx.toFixed(2)}" y="${ny.toFixed(2)}" font-family="'JetBrains Mono', monospace" font-size="${fSize}" font-weight="600" fill="${textFill}" text-anchor="middle" dominant-baseline="central" transform="rotate(${angleDeg.toFixed(1)} ${nx.toFixed(2)} ${ny.toFixed(2)})">${e.seamNo}</text>\n`;
+              const isDark = isDarkHex(bgHex);
+              const textFill = '#0f172a';
+              const haloWidth = isDark ? '0.95' : '0.65';
+              const haloOpacity = isDark ? '0.95' : '0.90';
+              svg += `    <text x="${nx.toFixed(2)}" y="${ny.toFixed(2)}" font-family="'JetBrains Mono', monospace" font-size="${fSize}" font-weight="700" fill="${textFill}" stroke="#ffffff" stroke-width="${haloWidth}" stroke-opacity="${haloOpacity}" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central" transform="rotate(${angleDeg.toFixed(1)} ${nx.toFixed(2)} ${ny.toFixed(2)})">${e.seamNo}</text>\n`;
             }
           }
         }

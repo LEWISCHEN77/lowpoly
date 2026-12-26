@@ -5,6 +5,7 @@
  *  - Flat low-poly faceted shading with key + rim + warm fill lighting
  *  - Exploded papercraft island animation (0..1) along each island's outward vector
  *  - Mountain/Valley fold line overlay & elastic strap anchor indicators
+ *  - Toggleable 3D adult male head fit guide (62 cm baseline, scaled proportionally)
  *  - Interactive 2D hit-testing to hover/select papercraft islands directly on the 3D wolf
  */
 
@@ -16,6 +17,12 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+
+  const BASE_HEAD_CIRC_CM = 62;
+  // Anatomical adult male head ellipsoid dimensions at 62 cm circumference (mm)
+  const BASE_HEAD_RX = 178 / 2;   // 89 mm half-width (biparietal / temple)
+  const BASE_HEAD_RY = 235 / 2;   // 117.5 mm half-height
+  const BASE_HEAD_RZ = 218 / 2;   // 109 mm half-depth (front-to-back)
 
   function hexToRgb(hex) {
     const h = (hex || '#94a3b8').replace('#', '');
@@ -69,11 +76,13 @@
       this.explode = 0.0;
       this.showFolds = true;
       this.showStraps = true;
+      this.showHeadGuide = false;
+      this.headCircCm = BASE_HEAD_CIRC_CM;
       this.colorByPart = false;
       this.highlightIslandIdx = -1;
       this.hoverIslandIdx = -1;
 
-      // Hit-test cache (front-to-back sorted projected triangles)
+      // Hit-test cache (front-to-back sorted projected mask triangles ONLY — excludes head guide)
       this.projectedTris = [];
 
       // Pointer drag state
@@ -94,6 +103,9 @@
       this.mesh = mesh;
       this.unfold = unfold;
       this.themeColors = themeColors || {};
+      if (mesh && typeof mesh.headCircCm === 'number' && mesh.headCircCm > 0) {
+        this.headCircCm = mesh.headCircCm;
+      }
       this._computeIslandExplodeVectors();
     }
 
@@ -105,6 +117,8 @@
       if (opts.explode != null) this.explode = opts.explode;
       if (opts.showFolds != null) this.showFolds = opts.showFolds;
       if (opts.showStraps != null) this.showStraps = opts.showStraps;
+      if (opts.showHeadGuide != null) this.showHeadGuide = opts.showHeadGuide;
+      if (opts.headCircCm != null) this.headCircCm = opts.headCircCm;
       if (opts.colorByPart != null) this.colorByPart = opts.colorByPart;
       if (opts.autoRotate != null) this.autoRotate = opts.autoRotate;
       if (opts.highlightIslandIdx !== undefined) this.highlightIslandIdx = opts.highlightIslandIdx;
@@ -122,8 +136,8 @@
         this.targetYaw = 1.48;
         this.targetPitch = -0.04;
       } else if (preset === 'top') {
-        this.targetYaw = -0.25;
-        this.targetPitch = 0.68;
+        this.targetYaw = -0.18;
+        this.targetPitch = 0.92;
       } else if (preset === 'inside') {
         this.targetYaw = Math.PI - 0.35;
         this.targetPitch = 0.08;
@@ -454,6 +468,7 @@
       }
 
       renderList.sort((a, b) => a.zAvg - b.zAvg);
+      // Keep projectedTris strictly for mask triangles so the head guide never blocks picking
       this.projectedTris = renderList;
 
       // Index strap anchors by faceId so they draw in proper 3D depth order
@@ -465,8 +480,61 @@
         }
       }
 
-      // Draw faces back-to-front
+      // Build unified depth-sorted draw queue when head guide is active
+      const zeroOff = [0, 0, 0];
+      const drawItems = [];
       for (const t of renderList) {
+        drawItems.push({ kind: 'tri', zAvg: t.zAvg, tri: t });
+      }
+
+      let headGuideDims = null;
+      if (this.showHeadGuide) {
+        headGuideDims = this._appendHeadGuideItems(drawItems, project, zeroOff, mesh);
+      }
+
+      if (this.showHeadGuide) {
+        drawItems.sort((a, b) => a.zAvg - b.zAvg);
+      }
+
+      // Draw everything back-to-front
+      for (const item of drawItems) {
+        if (item.kind === 'headQuad') {
+          const pts = item.pts;
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          ctx.lineTo(pts[1][0], pts[1][1]);
+          ctx.lineTo(pts[2][0], pts[2][1]);
+          ctx.lineTo(pts[3][0], pts[3][1]);
+          ctx.closePath();
+          ctx.fillStyle = item.fill;
+          ctx.fill();
+          continue;
+        }
+        if (item.kind === 'headLine') {
+          ctx.beginPath();
+          ctx.setLineDash(item.dash || []);
+          ctx.strokeStyle = item.stroke;
+          ctx.lineWidth = item.lineWidth;
+          ctx.moveTo(item.a[0], item.a[1]);
+          ctx.lineTo(item.b[0], item.b[1]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          continue;
+        }
+        if (item.kind === 'headDot') {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(item.p[0], item.p[1], item.r, 0, Math.PI * 2);
+          ctx.fillStyle = item.fill;
+          ctx.fill();
+          ctx.strokeStyle = item.stroke;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+
+        const t = item.tri;
         ctx.beginPath();
         ctx.moveTo(t.p0[0], t.p0[1]);
         ctx.lineTo(t.p1[0], t.p1[1]);
@@ -549,6 +617,21 @@
         }
       }
 
+      // Head fit guide badge (bottom-right)
+      if (this.showHeadGuide && headGuideDims) {
+        const badge = `頭模 ${headGuideDims.circCm} cm｜寬 ${Math.round(headGuideDims.width)}×深 ${Math.round(headGuideDims.depth)}×高 ${Math.round(headGuideDims.height)} mm`;
+        ctx.save();
+        ctx.font = '600 11.5px "Noto Sans TC", sans-serif';
+        const bw = ctx.measureText(badge).width + 20;
+        const bx = W - bw - 14, by = H - 36;
+        ctx.fillStyle = 'rgba(13, 148, 136, 0.90)';
+        roundRect(ctx, bx, by, bw, 24, 7);
+        ctx.fill();
+        ctx.fillStyle = '#f0fdfa';
+        ctx.fillText(badge, bx + 10, by + 16);
+        ctx.restore();
+      }
+
       // Hover / Selected Part Floating Pill
       if (activeHL >= 0 && unfold.islands[activeHL]) {
         const isl = unfold.islands[activeHL];
@@ -566,6 +649,123 @@
       }
 
       ctx.restore();
+    }
+
+    _appendHeadGuideItems(drawItems, project, zeroOff, mesh) {
+      const circCm = Math.round((this.headCircCm || mesh.headCircCm || BASE_HEAD_CIRC_CM) * 10) / 10;
+      const headScale = circCm / BASE_HEAD_CIRC_CM;
+
+      // Align ellipsoid cleanly behind eyes, brow, nose & inside temple rims
+      const hf = mesh.bounds && mesh.bounds.headFit;
+      const rx = (hf && typeof hf.headWidth === 'number') ? hf.headWidth / 2 : BASE_HEAD_RX * headScale;
+      const ry = (hf && typeof hf.headHeight === 'number') ? hf.headHeight / 2 : BASE_HEAD_RY * headScale;
+      const rz = (hf && typeof hf.headDepth === 'number') ? hf.headDepth / 2 : BASE_HEAD_RZ * headScale;
+
+      const cx = (hf && typeof hf.centerX === 'number') ? hf.centerX : 0;
+      const cy = (hf && typeof hf.centerY === 'number')
+        ? hf.centerY
+        : (20 * mesh.scaleFactor);
+      const cz = (hf && typeof hf.headCenterZ === 'number')
+        ? hf.headCenterZ
+        : ((hf && typeof hf.centerZ === 'number') ? hf.centerZ : (mesh.bounds.minZ - 29 * mesh.scaleFactor));
+
+      const headPt = (theta, phi) => {
+        // theta: latitude [-PI/2 .. PI/2], phi: longitude [0 .. 2PI] (phi=0 is +Z front)
+        const ct = Math.cos(theta), st = Math.sin(theta);
+        const cp = Math.cos(phi), sp = Math.sin(phi);
+        // Slight anatomical taper toward chin (negative y)
+        const jawTaper = st < 0 ? (1 + 0.16 * st) : 1;
+        return [
+          cx + rx * jawTaper * ct * sp,
+          cy + ry * st,
+          cz + rz * ct * cp
+        ];
+      };
+
+      const latSteps = 8;
+      const lonSteps = 16;
+
+      // Translucent ellipsoid shell quads
+      for (let i = 0; i < latSteps; i++) {
+        const t0 = -Math.PI / 2 + (Math.PI * i) / latSteps;
+        const t1 = -Math.PI / 2 + (Math.PI * (i + 1)) / latSteps;
+        for (let j = 0; j < lonSteps; j++) {
+          const p0 = (Math.PI * 2 * j) / lonSteps;
+          const p1 = (Math.PI * 2 * (j + 1)) / lonSteps;
+          const q0 = project(headPt(t0, p0), zeroOff);
+          const q1 = project(headPt(t0, p1), zeroOff);
+          const q2 = project(headPt(t1, p1), zeroOff);
+          const q3 = project(headPt(t1, p0), zeroOff);
+          const zAvg = (q0[2] + q1[2] + q2[2] + q3[2]) / 4 - 0.15;
+          // Soft cyan-teal glass shading based on depth
+          const alpha = 0.085 + clamp((zAvg + 150) / 360, 0, 1) * 0.055;
+          drawItems.push({
+            kind: 'headQuad',
+            zAvg,
+            pts: [q0, q1, q2, q3],
+            fill: `rgba(13, 148, 136, ${alpha.toFixed(3)})`
+          });
+        }
+      }
+
+      // Latitude wireframe rings (highlight brow/temple circumference plane)
+      const latAngles = [-1.05, -0.62, -0.18, 0.22, 0.65, 1.05];
+      for (const theta of latAngles) {
+        const isTempleBand = Math.abs(theta - 0.22) < 0.05;
+        for (let j = 0; j < lonSteps; j++) {
+          const p0 = (Math.PI * 2 * j) / lonSteps;
+          const p1 = (Math.PI * 2 * (j + 1)) / lonSteps;
+          const a = project(headPt(theta, p0), zeroOff);
+          const b = project(headPt(theta, p1), zeroOff);
+          drawItems.push({
+            kind: 'headLine',
+            zAvg: (a[2] + b[2]) / 2 + (isTempleBand ? 0.4 : 0.1),
+            a, b,
+            stroke: isTempleBand ? 'rgba(13, 148, 136, 0.88)' : 'rgba(15, 118, 110, 0.34)',
+            lineWidth: isTempleBand ? 2.0 : 0.8,
+            dash: isTempleBand ? [5, 3] : []
+          });
+        }
+      }
+
+      // Longitude wireframe meridians (emphasize center sagittal plane)
+      const lonCount = 12;
+      for (let j = 0; j < lonCount; j++) {
+        const phi = (Math.PI * 2 * j) / lonCount;
+        const isSagittal = j === 0 || j === lonCount / 2;
+        for (let i = 0; i < latSteps; i++) {
+          const t0 = -Math.PI / 2 + (Math.PI * i) / latSteps;
+          const t1 = -Math.PI / 2 + (Math.PI * (i + 1)) / latSteps;
+          const a = project(headPt(t0, phi), zeroOff);
+          const b = project(headPt(t1, phi), zeroOff);
+          drawItems.push({
+            kind: 'headLine',
+            zAvg: (a[2] + b[2]) / 2 + 0.1,
+            a, b,
+            stroke: isSagittal ? 'rgba(13, 148, 136, 0.62)' : 'rgba(15, 118, 110, 0.28)',
+            lineWidth: isSagittal ? 1.25 : 0.75,
+            dash: isSagittal ? [3, 3] : []
+          });
+        }
+      }
+
+      // Approximate adult male eye / IPD marker dots (~66 mm at 62 cm)
+      const eyeY = cy + ry * 0.08;
+      const eyeHalfDist = 33 * headScale;
+      const eyeZ = cz + rz * Math.sqrt(Math.max(0.1, 1 - (eyeHalfDist / rx) ** 2 - (0.08) ** 2));
+      for (const sx of [-1, 1]) {
+        const ep = project([cx + sx * eyeHalfDist, eyeY, eyeZ], zeroOff);
+        drawItems.push({
+          kind: 'headDot',
+          zAvg: ep[2] + 0.5,
+          p: ep,
+          r: 3.4,
+          fill: 'rgba(20, 184, 166, 0.92)',
+          stroke: '#f0fdfa'
+        });
+      }
+
+      return { circCm, width: rx * 2, depth: rz * 2, height: ry * 2 };
     }
 
     destroy() {

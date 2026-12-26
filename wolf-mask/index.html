@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Low Poly 狼頭面具紙雕工坊｜全臉／半臉 3D 預覽與 A4 1:1 展開圖列印</title>
-  <meta name="description" content="生活科技與紙雕手作工具：Low Poly 幾何狼頭面具（全臉與半臉雙款式），支援互動 3D 旋轉與爆炸拆解、頭圍 85%–115% 縮放、山線谷線與黏貼邊自動編號、正反雙面模式 A4 1:1 實寸列印與 SVG 匯出。" />
+  <title>Low Poly 狼頭面具紙雕工坊（成人男 62cm 校準版）｜全臉／半臉 3D 預覽與 A4 1:1 展開圖列印</title>
+  <meta name="description" content="針對成人男性頭圍 62 cm 校準（支援 54–65 cm 無段調整）的 Low Poly 幾何狼頭面具紙雕工坊（全臉與半臉雙款式），支援 3D 頭模參考對比、爆炸拆解、山谷線與黏貼邊自動編號、正反雙面 A4 1:1 實寸列印與 SVG 匯出。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -95,6 +95,8 @@
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
 
@@ -252,6 +254,25 @@
     .chip-btn.is-active {
       background: var(--accent);
       border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .chip-btn.is-head-guide {
+      border-color: #99f6e4;
+      color: #0f766e;
+      background: #f0fdfa;
+      font-weight: 600;
+    }
+
+    .chip-btn.is-head-guide:hover {
+      background: #ccfbf1;
+      border-color: #5eead4;
+      color: #115e59;
+    }
+
+    .chip-btn.is-head-guide.is-active {
+      background: #0d9488;
+      border-color: #0d9488;
       color: #ffffff;
     }
 
@@ -523,19 +544,23 @@
       font-size: 1rem;
       font-weight: 700;
       color: var(--accent);
-      min-width: 52px;
+      min-width: 66px;
       text-align: right;
     }
 
     .preset-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-bottom: 11px;
     }
 
     .preset-row .chip-btn {
-      flex: 1;
       text-align: center;
+      padding: 6px 4px;
+      font-size: 0.74rem;
+      line-height: 1.25;
+      white-space: nowrap;
     }
 
     .metrics-bar {
@@ -546,6 +571,27 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 8px 6px;
+    }
+
+    .clearance-note {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      font-size: 0.76rem;
+      font-weight: 500;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clearance-note.is-tight {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: #92400e;
     }
 
     .metric-cell {
@@ -908,6 +954,7 @@
       .topbar-inner { padding: 10px 14px; }
       .page-shell { padding: 14px 14px 40px; }
       .theme-grid { grid-template-columns: repeat(3, 1fr); }
+      .preset-row { grid-template-columns: repeat(2, 1fr); }
       .metrics-bar { grid-template-columns: repeat(2, 1fr); }
       .canvas-stage { height: 350px; }
       .viewer-legend { display: none; }
@@ -962,7 +1009,7 @@
         <a href="https://lewischen77.github.io/" class="back-link" aria-label="返回總入口網站">入口網站</a>
         <div class="brand-title-wrap">
           <h1>Low Poly 狼頭面具紙雕工坊</h1>
-          <div class="brand-sub">全臉／半臉雙款式 3D 結構模擬・自動編號展開圖・A4 1:1 實寸列印</div>
+          <div class="brand-sub">成人男性頭圍 62 cm 校準（54–65 cm 可調）・3D 頭模對比・A4 1:1 實寸展開圖</div>
         </div>
       </div>
       <div class="variant-switch" role="tablist" aria-label="面具款式切換">
@@ -992,6 +1039,7 @@
             <button type="button" class="chip-btn" data-cam="side">側面</button>
             <button type="button" class="chip-btn" data-cam="top">俯視</button>
             <button type="button" class="chip-btn" data-cam="inside">內部結構</button>
+            <button type="button" class="chip-btn is-head-guide" id="btn-head-guide" aria-pressed="false">62cm 頭模對比</button>
             <button type="button" class="chip-btn" id="btn-autorotate">自動旋轉</button>
           </div>
         </div>
@@ -1013,6 +1061,9 @@
             <span class="mono" id="explode-readout" style="font-size:0.8rem;min-width:36px;text-align:right;">0%</span>
           </div>
           <div class="viewer-toggles">
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-show-head-guide" /> 顯示頭模參考
+            </label>
             <label class="toggle-label">
               <input type="checkbox" id="chk-show-folds" checked /> 顯示山/谷折線
             </label>
@@ -1057,35 +1108,39 @@
 
         <div class="panel-section">
           <div class="section-eyebrow">
-            <span>3. 頭圍配戴尺寸微調</span>
-            <span style="font-weight:500;">國中生～成人通用</span>
+            <span>3. 頭圍尺寸設定（54–65 cm）</span>
+            <span style="font-weight:600;color:#0f766e;">預設成人男 62 cm</span>
           </div>
           <div class="scale-row">
-            <input type="range" id="scale-slider" class="range-slider" min="85" max="115" step="1" value="100" />
-            <span class="scale-readout" id="scale-readout">100%</span>
+            <input type="range" id="headcirc-slider" class="range-slider" min="54" max="65" step="0.5" value="62" />
+            <span class="scale-readout" id="headcirc-readout">62 cm</span>
           </div>
           <div class="preset-row">
-            <button type="button" class="chip-btn" data-scale="92">國中偏小 92%</button>
-            <button type="button" class="chip-btn is-active" data-scale="100">通用標準 100%</button>
-            <button type="button" class="chip-btn" data-scale="108">成人加大 108%</button>
+            <button type="button" class="chip-btn" data-headcirc="58">58 cm<br />標準男</button>
+            <button type="button" class="chip-btn" data-headcirc="60">60 cm<br />大頭圍</button>
+            <button type="button" class="chip-btn is-active" data-headcirc="62">62 cm<br />XL 成人男</button>
+            <button type="button" class="chip-btn" data-headcirc="64">64 cm<br />XXL</button>
           </div>
           <div class="metrics-bar">
+            <div class="metric-cell">
+              <div class="metric-val" id="m-headcirc">62 cm</div>
+              <div class="metric-lbl">頭圍</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val" id="m-temple">198 mm</div>
+              <div class="metric-lbl">內太陽穴寬</div>
+            </div>
             <div class="metric-cell">
               <div class="metric-val" id="m-width">220 mm</div>
               <div class="metric-lbl">外觀總寬</div>
             </div>
             <div class="metric-cell">
-              <div class="metric-val" id="m-height">264 mm</div>
-              <div class="metric-lbl">總高(含耳)</div>
-            </div>
-            <div class="metric-cell">
-              <div class="metric-val" id="m-temple">168 mm</div>
-              <div class="metric-lbl">內太陽穴寬</div>
-            </div>
-            <div class="metric-cell">
-              <div class="metric-val" id="m-eye">79 mm</div>
+              <div class="metric-val" id="m-eye">74 mm</div>
               <div class="metric-lbl">眼孔中心距</div>
             </div>
+          </div>
+          <div class="clearance-note" id="clearance-note">
+            <span>內寬較頭寬多 -- mm（含泡棉/舒適餘裕）</span>
           </div>
         </div>
 
@@ -1159,11 +1214,11 @@
         <h2>紙雕實作與列印技巧</h2>
         <ul class="tips-list">
           <li><strong>1:1 實寸列印確認</strong>：列印視窗請務必將縮放設為「<strong>實際大小 / 100%</strong>」（關閉符合紙張大小）。印出後用直尺量測頁底校準尺，須剛好為 <strong>50 mm（5 cm）</strong>。</li>
-          <li><strong>推薦紙張磅數</strong>：建議使用 <strong>180–250 gsm 丹迪紙、雲彩紙或美術卡紙</strong>。一般 70g 影印紙過軟，若只有影印紙可先貼在粉彩紙／西卡紙上再裁切。</li>
+          <li><strong>成人男性 62 cm 舒適配戴</strong>：先開啟上方「<strong>頭模對比</strong>」並切換至「俯視／側面」檢查太陽穴與鼻樑間隙。建議在額頭內側與鼻樑處加貼 <strong>3–5 mm EVA 泡棉條</strong>，減少紙緣壓痕並提升吸汗緩衝。</li>
+          <li><strong>推薦紙張磅數</strong>：建議使用 <strong>200–250 gsm 丹迪紙、雲彩紙或美術卡紙</strong>。成人加大尺寸結構較大，厚磅紙張能讓立耳與長吻保持銳利挺立；若用一般影印紙請先裱貼西卡紙。</li>
           <li><strong>先劃壓線再折疊</strong>：折疊前用鐵尺搭配<strong>無水原子筆、鐵筆或美工刀背</strong>沿著藍／橘折線輕壓出溝槽，成品稜線才會像 3D 模型一樣銳利俐落。</li>
           <li><strong>山線 vs 谷線記憶法</strong>：看著印字面，<strong>藍色長虛線（- -）為山線</strong>（紙面向後折、折痕凸起）；<strong>橘色點劃線（- · -）為谷線</strong>（紙面向前折、折痕凹進）。</li>
-          <li><strong>黏貼編號配對</strong>：每個灰色梯形黏貼邊上都有編號（如 <span class="mono">14</span>），只需塗薄薄一層白膠或保麗龍膠，對齊另一塊零件邊緣的相同編號黏牢並輕捏 5 秒即可。</li>
-          <li><strong>配戴鬆緊帶安裝</strong>：在兩側太陽穴紅色十字圓孔處打洞（建議背面先貼一小塊膠帶補強防撕裂），綁上 3–5 mm 扁平鬆緊帶即可穩固配戴。</li>
+          <li><strong>大頭圍鬆緊帶補強</strong>：62 cm 以上寬頭型承受張力較大，在兩側太陽穴紅色十字圓孔背面建議<strong>雙層貼透明膠帶或加裝金屬雞眼扣</strong>補強防撕裂，搭配 10–15 mm 寬版扁平鬆緊帶更穩固不勒頭。</li>
         </ul>
       </div>
     </section>
@@ -1184,7 +1239,8 @@
       const state = {
         variant: 'full',       // 'full' | 'half'
         themeId: 'timber',     // 'timber' | 'arctic' | 'obsidian' | 'copper' | 'blank'
-        scalePct: 100,         // 85..115
+        headCircCm: 62,        // 54..65 cm (calibrated for adult male 62 cm)
+        showHeadGuide: false,  // toggleable 3D head fit ellipsoid
         mirrorInside: false,   // false = front-print colored, true = mirrored inside-print
         showNumbers: true,
         showBadges: true,
@@ -1193,6 +1249,10 @@
         mesh: null,
         unfold: null
       };
+
+      const getBaseHeadCircCm = () => (WolfGeometry && WolfGeometry.BASE_HEAD_CIRC_CM) || 62;
+      const getScaleFactor = () => state.headCircCm / getBaseHeadCircCm();
+      const formatCm = (val) => Number.isInteger(val) ? `${val}` : val.toFixed(1);
 
       const $ = (id) => document.getElementById(id);
 
@@ -1260,7 +1320,7 @@
       }
 
       function rebuildModel() {
-        const scaleFactor = state.scalePct / 100;
+        const scaleFactor = getScaleFactor();
         state.mesh = WolfGeometry.buildWolfMesh(state.variant, scaleFactor);
         state.unfold = PapercraftUnfolder.unfoldMask(state.mesh, {
           mirrorForInsidePrint: state.mirrorInside
@@ -1275,7 +1335,11 @@
 
         const theme = WolfGeometry.THEMES[state.themeId];
         viewer.setData(state.mesh, state.unfold, theme.colors);
-        viewer.setOptions({ highlightIslandIdx: state.selectedIsland });
+        viewer.setOptions({
+          highlightIslandIdx: state.selectedIsland,
+          showHeadGuide: state.showHeadGuide,
+          headCircCm: state.headCircCm
+        });
 
         updateStatsUI();
         renderPageTabs();
@@ -1288,6 +1352,7 @@
         const m = state.mesh;
         const u = state.unfold;
         const isFull = state.variant === 'full';
+        const cmStr = formatCm(state.headCircCm);
 
         // Variant switches sync
         $('top-btn-full').classList.toggle('is-active', isFull);
@@ -1297,8 +1362,8 @@
         $('tile-full').classList.toggle('is-active', isFull);
         $('tile-half').classList.toggle('is-active', !isFull);
 
-        // Update both variant quick summaries for current scale
-        const sf = state.scalePct / 100;
+        // Update both variant quick summaries for current head circumference
+        const sf = getScaleFactor();
         const fullInfo = isFull
           ? { faces: m.faces.length, islands: u.islands.length, pages: u.pages.length }
           : computeQuickSummary('full', sf);
@@ -1316,17 +1381,45 @@
         $('summary-seams-info').textContent = `${u.islands.length} 零件・${u.totalSeamPairs} 組黏貼邊`;
         $('btn-print-pages').textContent = String(u.pages.length);
 
-        // Live millimeter dimensions
+        // Live millimeter & head-fit metrics
+        const hf = m.bounds.headFit;
+        const innerTempleMm = Math.round(m.bounds.innerTempleWidth);
+        const headWidthMm = (hf && typeof hf.headWidth === 'number')
+          ? Math.round(hf.headWidth)
+          : Math.round(178 * (state.headCircCm / 62));
+        const clearanceMm = (hf && typeof hf.templeClearanceMm === 'number')
+          ? Math.round(hf.templeClearanceMm)
+          : (innerTempleMm - headWidthMm);
+
+        $('m-headcirc').textContent = `${cmStr} cm`;
+        $('m-temple').textContent = `${innerTempleMm} mm`;
         $('m-width').textContent = `${Math.round(m.bounds.width)} mm`;
-        $('m-height').textContent = `${Math.round(m.bounds.height)} mm`;
-        $('m-temple').textContent = `${Math.round(m.bounds.innerTempleWidth)} mm`;
         $('m-eye').textContent = `${Math.round(m.bounds.eyeCenterDist)} mm`;
 
-        // Scale presets active highlight
-        document.querySelectorAll('[data-scale]').forEach(btn => {
-          btn.classList.toggle('is-active', Number(btn.dataset.scale) === state.scalePct);
+        const noteEl = $('clearance-note');
+        if (clearanceMm >= 14) {
+          noteEl.classList.remove('is-tight');
+          noteEl.innerHTML = `<span>內寬較頭寬多 <strong class="mono">${clearanceMm} mm</strong>（估算頭寬 ${headWidthMm} mm，含泡棉／舒適餘裕）</span>`;
+        } else if (clearanceMm >= 0) {
+          noteEl.classList.add('is-tight');
+          noteEl.innerHTML = `<span>內寬較頭寬多 <strong class="mono">${clearanceMm} mm</strong>（偏貼合，建議微調加大頭圍或檢查 3D 頭模）</span>`;
+        } else {
+          noteEl.classList.add('is-tight');
+          noteEl.innerHTML = `<span>目前內寬較估算頭寬窄 <strong class="mono">${Math.abs(clearanceMm)} mm</strong>（等待新版 62 cm 幾何或建議調大）</span>`;
+        }
+
+        // Head guide toggle sync
+        const headBtn = $('btn-head-guide');
+        headBtn.textContent = `${cmStr}cm 頭模對比`;
+        headBtn.classList.toggle('is-active', state.showHeadGuide);
+        headBtn.setAttribute('aria-pressed', String(state.showHeadGuide));
+        $('chk-show-head-guide').checked = state.showHeadGuide;
+
+        // Head circumference presets active highlight
+        document.querySelectorAll('[data-headcirc]').forEach(btn => {
+          btn.classList.toggle('is-active', Number(btn.dataset.headcirc) === state.headCircCm);
         });
-        $('scale-readout').textContent = `${state.scalePct}%`;
+        $('headcirc-readout').textContent = `${cmStr} cm`;
 
         // Print mode cards
         $('mode-front').classList.toggle('is-active', !state.mirrorInside);
@@ -1336,7 +1429,7 @@
           ? '無痕內摺版（自動水平鏡像＋反轉山谷折線，線條全藏面具內側）'
           : '外觀顯色版（正面直接列印低多邊形色塊與折線）';
         $('pattern-audit-line').textContent =
-          `${m.name} ${state.scalePct}% ｜ 共 ${u.pages.length} 頁 A4・${u.islands.length} 零件・${u.totalSeamPairs} 組編號黏貼邊・${modeDesc}`;
+          `${m.name}（頭圍 ${cmStr} cm・內寬 ${innerTempleMm} mm）｜ 共 ${u.pages.length} 頁 A4・${u.islands.length} 零件・${u.totalSeamPairs} 組編號黏貼邊・${modeDesc}`;
       }
 
       function renderPageTabs() {
@@ -1522,8 +1615,9 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const modeSlug = state.mirrorInside ? 'inside-mirror' : state.themeId;
+        const cmSlug = `${formatCm(state.headCircCm)}cm`;
         a.href = url;
-        a.download = `wolf-mask-${state.variant}-${state.scalePct}pct-${modeSlug}-p${pageIdx + 1}.svg`;
+        a.download = `wolf-mask-${state.variant}-${cmSlug}-${modeSlug}-p${pageIdx + 1}.svg`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1571,6 +1665,26 @@
         viewer.setOptions({ explode: val / 100 });
       });
 
+      function setHeadGuideVisible(visible) {
+        state.showHeadGuide = Boolean(visible);
+        viewer.setOptions({
+          showHeadGuide: state.showHeadGuide,
+          headCircCm: state.headCircCm
+        });
+        const headBtn = $('btn-head-guide');
+        headBtn.classList.toggle('is-active', state.showHeadGuide);
+        headBtn.setAttribute('aria-pressed', String(state.showHeadGuide));
+        $('chk-show-head-guide').checked = state.showHeadGuide;
+      }
+
+      $('btn-head-guide').addEventListener('click', () => {
+        setHeadGuideVisible(!state.showHeadGuide);
+      });
+
+      $('chk-show-head-guide').addEventListener('change', (e) => {
+        setHeadGuideVisible(e.target.checked);
+      });
+
       $('chk-show-folds').addEventListener('change', (e) => {
         viewer.setOptions({ showFolds: e.target.checked });
       });
@@ -1581,15 +1695,15 @@
         viewer.setOptions({ showStraps: e.target.checked });
       });
 
-      $('scale-slider').addEventListener('input', (e) => {
-        state.scalePct = Number(e.target.value);
+      $('headcirc-slider').addEventListener('input', (e) => {
+        state.headCircCm = Number(e.target.value);
         rebuildModel();
       });
 
-      document.querySelectorAll('[data-scale]').forEach(btn => {
+      document.querySelectorAll('[data-headcirc]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.scalePct = Number(btn.dataset.scale);
-          $('scale-slider').value = String(state.scalePct);
+          state.headCircCm = Number(btn.dataset.headcirc);
+          $('headcirc-slider').value = String(state.headCircCm);
           rebuildModel();
         });
       });
